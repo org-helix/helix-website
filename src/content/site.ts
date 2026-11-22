@@ -151,19 +151,15 @@ export const projects = {
     installNote: 'Installed from the file, so Android asks you to allow it the first time.',
     installHelp: { label: 'How to install', href: links.survixInstallHelp },
     source: { label: 'Read the source', href: links.survix },
-    blocks: {
-      title: 'What a Survix survey is made of',
+    images: {
+      editor: {
+        alt: 'The Survix editor on a phone: the survey “Your feedback after the visit”, with sections and questions as cards, each showing its type (Date, Choice, Number, Rating), and an “Add a block” button.',
+      },
+      preview: {
+        alt: 'The same survey in the Survix preview, as a respondent sees it: a date field, a multiple-choice question with four options, and a number field in minutes.',
+      },
       caption:
-        'The blocks you can add to a survey, each edited in place. Survix is in French and English.',
-      items: [
-        { name: 'Section', text: 'A title and a text that split the survey into parts.' },
-        { name: 'Free text', text: 'A short answer or a paragraph.' },
-        { name: 'Choice', text: 'One or several options, with an optional “Other”.' },
-        { name: 'Yes / No', text: 'A closed question.' },
-        { name: 'Rating', text: 'A score from 2 to 10 points, with labels for both ends.' },
-        { name: 'Number', text: 'A value, with an optional minimum, maximum and unit.' },
-        { name: 'Date', text: 'A day on the calendar.' },
-      ],
+        'Survix in English on a phone: the editor, and the preview of the same survey. It is also in French, in light or dark.',
     },
     features: [
       {

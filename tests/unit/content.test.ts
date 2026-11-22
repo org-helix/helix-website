@@ -53,9 +53,9 @@ describe('site content', () => {
       projects.survix.tagline,
       projects.survix.text,
       projects.survix.installNote,
-      projects.survix.blocks.title,
-      projects.survix.blocks.caption,
-      ...projects.survix.blocks.items.flatMap((block) => [block.name, block.text]),
+      projects.survix.images.editor.alt,
+      projects.survix.images.preview.alt,
+      projects.survix.images.caption,
       ...projects.survix.downloads.flatMap((d) => [d.system, d.kind, d.detail]),
       ...projects.survix.features.flatMap((item) => [item.title, item.text]),
       ...principles.items.flatMap((item) => [item.title, item.text]),
@@ -91,18 +91,6 @@ describe('site content', () => {
   it('offers the Survix APK from the latest release', () => {
     expect(projects.survix.downloads.map((d) => d.href)).toEqual([
       'https://github.com/org-helix/survix/releases/latest/download/survix-android.apk',
-    ]);
-  });
-
-  it('shows the same seven blocks as the Survix editor', () => {
-    expect(projects.survix.blocks.items.map((block) => block.name)).toEqual([
-      'Section',
-      'Free text',
-      'Choice',
-      'Yes / No',
-      'Rating',
-      'Number',
-      'Date',
     ]);
   });
 });

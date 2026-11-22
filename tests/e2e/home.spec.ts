@@ -73,14 +73,17 @@ test('presents netlix with a screenshot and a download link', async ({ page }) =
   }
 });
 
-test('presents Survix with its blocks and the APK download', async ({ page }) => {
+test('presents Survix with two screenshots and the APK download', async ({ page }) => {
   await page.goto('./');
-  const section = page.locator('#projects');
-  const article = section.getByRole('article', { name: 'Survix' });
+  const article = page.locator('#projects').getByRole('article', { name: 'Survix' });
   await expect(article.getByRole('heading', { level: 3, name: 'Survix' })).toBeVisible();
 
-  const blocks = article.getByRole('list', { name: projects.survix.blocks.title });
-  await expect(blocks.getByRole('listitem')).toHaveCount(projects.survix.blocks.items.length);
+  for (const alt of [projects.survix.images.editor.alt, projects.survix.images.preview.alt]) {
+    const shot = article.getByRole('img', { name: alt });
+    await shot.scrollIntoViewIfNeeded();
+    await expect(shot).toHaveJSProperty('complete', true);
+    expect(await shot.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
 
   for (const download of projects.survix.downloads) {
     await expect(
