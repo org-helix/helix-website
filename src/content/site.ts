@@ -15,6 +15,11 @@ export const links = {
   // Release files have no version in their name, so this always serves the newest.
   netlixFiles: 'https://github.com/org-helix/netlix/releases/latest/download',
   netlixInstallHelp: 'https://github.com/org-helix/netlix#download',
+  survix: 'https://github.com/org-helix/survix',
+  survixReleases: 'https://github.com/org-helix/survix/releases/latest',
+  // Same rule as netlix: the APK name has no version, so this always serves the newest.
+  survixFiles: 'https://github.com/org-helix/survix/releases/latest/download',
+  survixInstallHelp: 'https://github.com/org-helix/survix#install',
 } as const;
 
 export const site = {
@@ -70,8 +75,8 @@ export const focus = {
 
 export const projects = {
   eyebrow: 'Projects',
-  title: 'First out: a network lab for the classroom.',
-  copy: 'Each Helix project follows the same rules: free, runs offline, no account. Here is the first one.',
+  title: 'For the classroom and the field.',
+  copy: 'Each Helix project follows the same rules: free, runs offline, no account. Here is what has shipped so far.',
   netlix: {
     name: 'netlix',
     // Update with each release (see github.com/org-helix/netlix/releases).
@@ -124,6 +129,58 @@ export const projects = {
       {
         title: 'Installs in a minute',
         text: 'A native app for Windows, macOS and Linux, from a single file. No sign-in, no connection needed.',
+      },
+    ],
+  },
+  survix: {
+    name: 'Survix',
+    // Update with each release (see github.com/org-helix/survix/releases).
+    version: '0.1.0',
+    platforms: ['Android 7.0 or newer'],
+    tagline: 'Surveys that stay on the phone.',
+    text: 'A survey editor for Android. Build a feedback form, an intake questionnaire or a consultation block by block, on a modest phone, then export it as JSON or Markdown when you need it.',
+    downloadsLabel: 'Download for Android',
+    downloads: [
+      {
+        system: 'Android',
+        kind: 'APK',
+        detail: 'Android 7.0 or newer',
+        href: `${links.survixFiles}/survix-android.apk`,
+      },
+    ],
+    installNote: 'Installed from the file, so Android asks you to allow it the first time.',
+    installHelp: { label: 'How to install', href: links.survixInstallHelp },
+    source: { label: 'Read the source', href: links.survix },
+    blocks: {
+      title: 'What a Survix survey is made of',
+      caption:
+        'The blocks you can add to a survey, each edited in place. Survix is in French and English.',
+      items: [
+        { name: 'Section', text: 'A title and a text that split the survey into parts.' },
+        { name: 'Free text', text: 'A short answer or a paragraph.' },
+        { name: 'Choice', text: 'One or several options, with an optional “Other”.' },
+        { name: 'Yes / No', text: 'A closed question.' },
+        { name: 'Rating', text: 'A score from 2 to 10 points, with labels for both ends.' },
+        { name: 'Number', text: 'A value, with an optional minimum, maximum and unit.' },
+        { name: 'Date', text: 'A day on the calendar.' },
+      ],
+    },
+    features: [
+      {
+        title: 'Seven kinds of block',
+        text: 'Each question has a label, a help text and a required switch. The editor flags what is missing.',
+      },
+      {
+        title: 'Saved as you type',
+        text: 'Every edit is written to the phone, atomically: a crash never leaves a half-written survey.',
+      },
+      {
+        title: 'Preview before you share',
+        text: 'Fill the survey in as a respondent would. Nothing typed in the preview is saved.',
+      },
+      {
+        title: 'No Internet permission',
+        text: 'The app cannot send anything anywhere. Surveys leave the phone only when you export them.',
       },
     ],
   },
@@ -207,7 +264,7 @@ export const footer = {
     },
     {
       title: 'Licences',
-      text: 'Helix software is free and open source. Each repository states its own licence.',
+      text: 'Helix software is free and open source, released under the GNU GPL, version 3.',
     },
     {
       title: 'Privacy',

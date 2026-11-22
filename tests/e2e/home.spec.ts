@@ -73,6 +73,22 @@ test('presents netlix with a screenshot and a download link', async ({ page }) =
   }
 });
 
+test('presents Survix with its blocks and the APK download', async ({ page }) => {
+  await page.goto('./');
+  const section = page.locator('#projects');
+  const article = section.getByRole('article', { name: 'Survix' });
+  await expect(article.getByRole('heading', { level: 3, name: 'Survix' })).toBeVisible();
+
+  const blocks = article.getByRole('list', { name: projects.survix.blocks.title });
+  await expect(blocks.getByRole('listitem')).toHaveCount(projects.survix.blocks.items.length);
+
+  for (const download of projects.survix.downloads) {
+    await expect(
+      article.getByRole('link', { name: new RegExp(`^${download.system} ${download.kind}`) }),
+    ).toHaveAttribute('href', download.href);
+  }
+});
+
 test('header gains a background once the page is scrolled', async ({ page }) => {
   await page.goto('./');
   const header = page.locator('[data-header]');

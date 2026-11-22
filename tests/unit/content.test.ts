@@ -50,6 +50,14 @@ describe('site content', () => {
       projects.netlix.installNote,
       ...projects.netlix.downloads.flatMap((d) => [d.system, d.kind, d.detail]),
       ...projects.netlix.features.flatMap((item) => [item.title, item.text]),
+      projects.survix.tagline,
+      projects.survix.text,
+      projects.survix.installNote,
+      projects.survix.blocks.title,
+      projects.survix.blocks.caption,
+      ...projects.survix.blocks.items.flatMap((block) => [block.name, block.text]),
+      ...projects.survix.downloads.flatMap((d) => [d.system, d.kind, d.detail]),
+      ...projects.survix.features.flatMap((item) => [item.title, item.text]),
       ...principles.items.flatMap((item) => [item.title, item.text]),
       ...audience.items.flatMap((item) => [item.title, item.text, item.aside]),
       ...community.cards.flatMap((card) => [card.title, card.text]),
@@ -73,5 +81,28 @@ describe('site content', () => {
       );
       expect(d.href).not.toMatch(/\d+\.\d+/);
     }
+  });
+
+  it('names a released Survix version and links to its repository', () => {
+    expect(projects.survix.version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(projects.survix.source.href).toBe(links.survix);
+  });
+
+  it('offers the Survix APK from the latest release', () => {
+    expect(projects.survix.downloads.map((d) => d.href)).toEqual([
+      'https://github.com/org-helix/survix/releases/latest/download/survix-android.apk',
+    ]);
+  });
+
+  it('shows the same seven blocks as the Survix editor', () => {
+    expect(projects.survix.blocks.items.map((block) => block.name)).toEqual([
+      'Section',
+      'Free text',
+      'Choice',
+      'Yes / No',
+      'Rating',
+      'Number',
+      'Date',
+    ]);
   });
 });

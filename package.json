@@ -2,6 +2,8 @@
   "name": "helix-website",
   "version": "0.1.0",
   "private": true,
+  "license": "GPL-3.0-only",
+  "repository": "github:org-helix/helix-website",
   "type": "module",
   "description": "Website for Helix — public-good software, free, open source and offline first.",
   "engines": {

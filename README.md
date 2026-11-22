@@ -1,6 +1,6 @@
 # helix-website
 
-Website for [Helix](https://github.com/org-helix): public-good software, free, open source and offline first.
+Website for [Helix](https://github.com/org-helix): public-good software, free, open source and offline first. It presents the Helix projects, [Survix](https://github.com/org-helix/survix) and [netlix](https://github.com/org-helix/netlix), with a download for each.
 
 A static site built with [Astro](https://astro.build) and TypeScript. It ships HTML, CSS and two small scripts, with self-hosted fonts: no cookies, no analytics, no third-party requests.
 
@@ -41,6 +41,11 @@ Requires Node 22.23.4 or newer (CI uses the version in `.nvmrc`).
 
 Before the first `npm run test:e2e` or `npm run screenshots`, install the browser once: `npx playwright install chromium`.
 
+## Adding a project or a release
+
+- **New release** of a project: update its `version` in `src/content/site.ts`. Download links point at `releases/latest/download/…`, so they need no change.
+- **New project**: add its links to `links` and its copy to `projects` in `src/content/site.ts`, then render it with the `Project` component in `src/components/Projects.astro`. Add its checks to `tests/unit/content.test.ts` and `tests/e2e/home.spec.ts`.
+
 ## Deployment
 
 Every push to `main` runs the checks in `.github/workflows/ci.yml`. When they all pass, the same build is published to GitHub Pages. Pull requests run the checks but never deploy.
@@ -56,7 +61,7 @@ src/
     dusk/tokens.css    Dusk DS tokens, copied verbatim. Never edit here.
     theme.css          Helix palette and semantic colour tokens. The only place colours are defined.
     global.css         Reset and shared .ds-* classes.
-  components/          One file per section, plus Button, Icon, Logo, SectionIntro.
+  components/          One file per section, plus Button, Icon, Logo, Project, SectionIntro.
   assets/              Images processed at build time (netlix.png → responsive WebP).
   scripts/             Header behaviour and the pixel-art illustration.
   lib/color.ts         Colour parsing and WCAG contrast helpers.
@@ -86,3 +91,13 @@ Two rules are enforced by tests:
 
 - Components never contain a raw colour; they use tokens from `theme.css`.
 - Every text and background pair in the theme meets WCAG AA contrast. Change a colour and `npm test` tells you if it still passes.
+
+## Contributing
+
+Questions, ideas and bug reports are welcome in the [issues](https://github.com/org-helix/helix-website/issues). Before sending a change, read the [Helix contributing guide](https://github.com/org-helix/.github/blob/main/CONTRIBUTING.md) and run `npm run verify`.
+
+## License
+
+The website is free software, released under the [GNU General Public License, version 3](LICENSE). The bundled fonts keep their own license (SIL Open Font License).
+
+> No tracking, no ads, no lock-in. Built for and with the communities that use it.
