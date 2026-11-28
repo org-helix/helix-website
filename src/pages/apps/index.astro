@@ -1,0 +1,43 @@
+---
+import AppGrid from '../../components/AppGrid.astro';
+import Base from '../../layouts/Base.astro';
+import { appsPage } from '../../content/site';
+---
+
+<Base title={appsPage.title} description={appsPage.description}>
+  <section class="page">
+    <div class="ds-container">
+      <header class="intro">
+        <p class="ds-eyebrow ds-rise">{appsPage.eyebrow}</p>
+        <h1 class="ds-display-m ds-rise" style="--delay: 80ms">
+          {appsPage.heading}
+        </h1>
+        <p class="ds-lead ds-rise" style="--delay: 160ms">
+          {appsPage.lead}
+        </p>
+      </header>
+      <div class="ds-rise" style="--delay: 240ms">
+        <AppGrid />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: calc(var(--size-header) + var(--space-16));
+    padding-bottom: var(--section-pb-last);
+  }
+
+  .intro {
+    margin-bottom: var(--space-12);
+  }
+
+  h1 {
+    margin-top: var(--space-5);
+  }
+
+  .ds-lead {
+    margin-top: var(--space-4);
+  }
+</style>

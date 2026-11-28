@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { hero, nav, projects, site } from '../../src/content/site';
+import { apps, hero, nav, projects, site } from '../../src/content/site';
+
+/** Every page of the site, relative to the base URL. */
+const routes = ['./', './apps/', ...apps.map((app) => `./apps/${app.slug}/`)];
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -14,41 +17,26 @@ test('renders the home page with one h1 and its metadata', async ({ page }) => {
     'content',
     site.description,
   );
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toContainText(hero.titleLine);
   await expect(page.getByRole('heading', { level: 1 })).toContainText(hero.titleAccent);
 });
 
-test('every nav entry targets a section that exists', async ({ page }) => {
-  await page.goto('./');
+test('every nav entry targets a section or a page that exists', async ({ page }) => {
   for (const item of nav) {
-    await expect(page.locator(item.href)).toHaveCount(1);
+    if (item.href.startsWith('#')) {
+      await page.goto('./');
+      await expect(page.locator(item.href)).toHaveCount(1);
+    } else {
+      const response = await page.goto(`./${item.href}`);
+      expect(response?.ok(), item.href).toBe(true);
+    }
   }
 });
 
-test('shows a single primary button per page', async ({ page }) => {
+test('shows a single primary button on the home page', async ({ page }) => {
   await page.goto('./');
   // The skip link is styled as primary but only visible while focused.
   await expect(page.locator('.ds-btn--primary:not(.skip)')).toHaveCount(1);
-});
-
-test('external links open in a new tab safely and say so', async ({ page }) => {
-  await page.goto('./');
-  const external = page.locator('a[target="_blank"]');
-  expect(await external.count()).toBeGreaterThan(0);
-  for (const link of await external.all()) {
-    await expect(link).toHaveAttribute('rel', /noopener/);
-    await expect(link).toContainText('(opens in a new tab)');
-  }
-});
-
-test('has no horizontal scroll', async ({ page }) => {
-  await page.goto('./');
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBe(0);
 });
 
 test('paints the hero illustration', async ({ page }) => {
@@ -56,40 +44,14 @@ test('paints the hero illustration', async ({ page }) => {
   await expect(page.locator('canvas[data-sunset]')).toHaveClass(/is-ready/);
 });
 
-test('presents netlix with a screenshot and a download link', async ({ page }) => {
+test('previews every app on the home page and links to the gallery', async ({ page }) => {
   await page.goto('./');
-  const section = page.locator('#projects');
-  await expect(section.getByRole('heading', { level: 3, name: 'netlix' })).toBeVisible();
-
-  const shot = section.getByRole('img', { name: projects.netlix.image.alt });
-  await shot.scrollIntoViewIfNeeded();
-  await expect(shot).toHaveJSProperty('complete', true);
-  expect(await shot.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-
-  for (const download of projects.netlix.downloads) {
-    await expect(
-      section.getByRole('link', { name: new RegExp(`^${download.system} ${download.kind}`) }),
-    ).toHaveAttribute('href', download.href);
+  const section = page.locator('#apps');
+  for (const app of apps) {
+    await expect(section.getByRole('heading', { level: 3, name: app.name })).toBeVisible();
   }
-});
-
-test('presents Survix with two screenshots and the APK download', async ({ page }) => {
-  await page.goto('./');
-  const article = page.locator('#projects').getByRole('article', { name: 'Survix' });
-  await expect(article.getByRole('heading', { level: 3, name: 'Survix' })).toBeVisible();
-
-  for (const alt of [projects.survix.images.editor.alt, projects.survix.images.preview.alt]) {
-    const shot = article.getByRole('img', { name: alt });
-    await shot.scrollIntoViewIfNeeded();
-    await expect(shot).toHaveJSProperty('complete', true);
-    expect(await shot.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  }
-
-  for (const download of projects.survix.downloads) {
-    await expect(
-      article.getByRole('link', { name: new RegExp(`^${download.system} ${download.kind}`) }),
-    ).toHaveAttribute('href', download.href);
-  }
+  await section.getByRole('link', { name: projects.more.label }).click();
+  await expect(page).toHaveURL(/\/apps\/$/);
 });
 
 test('header gains a background once the page is scrolled', async ({ page }) => {
@@ -98,31 +60,6 @@ test('header gains a background once the page is scrolled', async ({ page }) => 
   await expect(header).not.toHaveClass(/is-scrolled/);
   await page.evaluate(() => window.scrollTo(0, 400));
   await expect(header).toHaveClass(/is-scrolled/);
-});
-
-test('keeps its privacy promise: no cookies, no third-party requests', async ({
-  page,
-  context,
-  baseURL,
-}) => {
-  const foreign: string[] = [];
-  page.on('request', (request) => {
-    const url = request.url();
-    if (!url.startsWith(baseURL ?? '') && !url.startsWith('data:')) foreign.push(url);
-  });
-
-  await page.goto('./', { waitUntil: 'networkidle' });
-
-  expect(foreign).toEqual([]);
-  expect(await context.cookies()).toEqual([]);
-});
-
-test('has no detectable accessibility violation', async ({ page }) => {
-  await page.goto('./');
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-    .analyze();
-  expect(results.violations).toEqual([]);
 });
 
 test('skip link is the first tab stop and jumps to the content', async ({ page }) => {
@@ -142,14 +79,62 @@ test('404 page renders and links back home', async ({ page, baseURL }) => {
   await expect(page).toHaveURL(baseURL ?? '');
 });
 
-test('internal links and assets stay under the base path', async ({ page, baseURL }) => {
-  await page.goto('./');
-  const basePath = new URL(baseURL ?? '').pathname;
-  const urls = await page
-    .locator('a[href^="/"], link[href^="/"], script[src^="/"]')
-    .evaluateAll((elements) =>
-      elements.map((el) => el.getAttribute('href') ?? el.getAttribute('src') ?? ''),
-    );
-  expect(urls.length).toBeGreaterThan(0);
-  for (const url of urls) expect(url, url).toMatch(new RegExp(`^${basePath}`));
-});
+for (const route of routes) {
+  test.describe(`page ${route}`, () => {
+    test('has one h1, English, and no horizontal scroll', async ({ page }) => {
+      await page.goto(route);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(0);
+    });
+
+    test('external links open in a new tab safely and say so', async ({ page }) => {
+      await page.goto(route);
+      for (const link of await page.locator('a[target="_blank"]').all()) {
+        await expect(link).toHaveAttribute('rel', /noopener/);
+        await expect(link).toContainText('(opens in a new tab)');
+      }
+    });
+
+    test('keeps its privacy promise: no cookies, no third-party requests', async ({
+      page,
+      context,
+      baseURL,
+    }) => {
+      const origin = new URL(baseURL ?? '').origin;
+      const foreign: string[] = [];
+      page.on('request', (request) => {
+        const url = request.url();
+        if (!url.startsWith(origin) && !url.startsWith('data:')) foreign.push(url);
+      });
+
+      await page.goto(route, { waitUntil: 'networkidle' });
+
+      expect(foreign).toEqual([]);
+      expect(await context.cookies()).toEqual([]);
+    });
+
+    test('has no detectable accessibility violation', async ({ page }) => {
+      await page.goto(route);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+        .analyze();
+      expect(results.violations).toEqual([]);
+    });
+
+    test('internal links and assets stay under the base path', async ({ page, baseURL }) => {
+      await page.goto(route);
+      const basePath = new URL(baseURL ?? '').pathname;
+      const urls = await page
+        .locator('a[href^="/"], link[href^="/"], script[src^="/"], img[src^="/"]')
+        .evaluateAll((elements) =>
+          elements.map((el) => el.getAttribute('href') ?? el.getAttribute('src') ?? ''),
+        );
+      expect(urls.length).toBeGreaterThan(0);
+      for (const url of urls) expect(url, url).toMatch(new RegExp(`^${basePath}`));
+    });
+  });
+}

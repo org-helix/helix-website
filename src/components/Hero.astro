@@ -1,6 +1,7 @@
 ---
 /* Dusk hero A: eyebrow → H1 on two lines (second in accent) → lead → 2 CTA → meta, illustration on the side. */
 import { hero } from '../content/site';
+import { withBase } from '../lib/url';
 import Button from './Button.astro';
 
 const separated = (items: readonly string[]) =>
@@ -30,7 +31,7 @@ const separated = (items: readonly string[]) =>
         {hero.lead}
       </p>
       <div class="ds-btn-row ds-rise" style="--delay: 240ms">
-        <Button href={hero.primary.href} variant="primary" size="xl">
+        <Button href={withBase(hero.primary.href)} variant="primary" size="xl">
           {hero.primary.label}
         </Button>
         <Button href={hero.secondary.href} variant="secondary" size="xl">

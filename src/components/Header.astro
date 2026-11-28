@@ -1,8 +1,17 @@
 ---
 import { Menu, X } from '@lucide/astro';
-import { links, nav } from '../content/site';
+import { links, nav, pages } from '../content/site';
+import { withBase } from '../lib/url';
 import Button from './Button.astro';
 import Logo from './Logo.astro';
+
+// Nav entries are base-relative: '#focus' becomes /helix-website/#focus, so they work from every page.
+const inApps = Astro.url.pathname.startsWith(withBase(pages.apps));
+const items = nav.map((item) => ({
+  ...item,
+  url: withBase(item.href),
+  current: item.href === pages.apps && inApps ? ('page' as const) : undefined,
+}));
 ---
 
 <header class="header" data-header>
@@ -10,8 +19,10 @@ import Logo from './Logo.astro';
     <Logo />
 
     <nav class="nav" aria-label="Main">
-      {nav.map((item) => (
-        <a href={item.href}>{item.label}</a>
+      {items.map((item) => (
+        <a href={item.url} aria-current={item.current}>
+          {item.label}
+        </a>
       ))}
     </nav>
 
@@ -35,9 +46,11 @@ import Logo from './Logo.astro';
 
   <nav class="menu" id="mobile-menu" aria-label="Mobile" data-menu hidden>
     <ul class="ds-container">
-      {nav.map((item) => (
+      {items.map((item) => (
         <li>
-          <a href={item.href}>{item.label}</a>
+          <a href={item.url} aria-current={item.current}>
+            {item.label}
+          </a>
         </li>
       ))}
     </ul>
@@ -88,8 +101,13 @@ import Logo from './Logo.astro';
     transition: color var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
-  .nav a:hover {
+  .nav a:hover,
+  .nav a[aria-current='page'] {
     color: var(--text-heading);
+  }
+
+  .nav a[aria-current='page'] {
+    font-weight: var(--font-weight-medium);
   }
 
   .end {

@@ -22,6 +22,14 @@ test.describe('desktop navigation', () => {
     await expect(page).toHaveURL(new RegExp(`${first.href}$`));
     await expect(page.locator(first.href)).toBeInViewport();
   });
+
+  test('brings a section link back to the home page from another page', async ({ page }) => {
+    const [first] = nav;
+    await page.goto('./apps/');
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link').first().click();
+    await expect(page).toHaveURL(new RegExp(`/helix-website/${first.href}$`));
+    await expect(page.locator(first.href)).toBeInViewport();
+  });
 });
 
 test.describe('mobile navigation', () => {

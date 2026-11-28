@@ -1,0 +1,43 @@
+---
+/* The app gallery: one card per app, 1 → 2 → 3 columns. */
+import { apps } from '../content/site';
+import AppCard from './AppCard.astro';
+
+interface Props {
+  headingLevel?: 2 | 3;
+}
+
+const { headingLevel = 2 } = Astro.props;
+---
+
+<ul class="gallery" data-gallery>
+  {apps.map((app) => (
+    <li>
+      <AppCard app={app} headingLevel={headingLevel} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  li {
+    display: flex;
+  }
+
+  @media (min-width: 48rem) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .gallery {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

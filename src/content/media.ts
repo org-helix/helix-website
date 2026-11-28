@@ -1,0 +1,25 @@
+/**
+ * Images of each app, kept apart from site.ts so the copy stays plain data
+ * (unit tests import site.ts without Astro's image pipeline).
+ * `shots` follow the order of the app's `screens.alts` in site.ts.
+ */
+import type { ImageMetadata } from 'astro';
+import codixIcon from '../assets/apps/codix.png';
+import netlixIcon from '../assets/apps/netlix.png';
+import survixIcon from '../assets/apps/survix.png';
+import codixShot from '../assets/codix.png';
+import netlixShot from '../assets/netlix.png';
+import survixEditor from '../assets/survix-editor.png';
+import survixPreview from '../assets/survix-preview.png';
+
+export const appMedia: Record<string, { icon: ImageMetadata; shots: readonly ImageMetadata[] }> = {
+  netlix: { icon: netlixIcon, shots: [netlixShot] },
+  survix: { icon: survixIcon, shots: [survixEditor, survixPreview] },
+  codix: { icon: codixIcon, shots: [codixShot] },
+};
+
+export function mediaFor(slug: string) {
+  const media = appMedia[slug];
+  if (!media) throw new Error(`No images for the app "${slug}" in src/content/media.ts`);
+  return media;
+}

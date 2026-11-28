@@ -1,0 +1,335 @@
+---
+/*
+ * An app's page body: summary + screenshot side by side, then its features as a
+ * hairline list (same rhythm as the Dusk feature grid, without icons).
+ * Dusk: extrapolé — product block with a media card (radius 16 + 1px ring, no shadow).
+ */
+import { ArrowUpRight, Download } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import { mediaFor } from '../content/media';
+import { statusLabels, type App } from '../content/site';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const { icon, shots } = mediaFor(app.slug);
+const phone = app.screens.device === 'phone';
+const meta =
+  app.status === 'available' ? [`Version ${app.version}`, ...app.platforms] : app.platforms;
+---
+
+<article class="project" aria-labelledby="app-name">
+  <div class="summary">
+    <Image class="icon" src={icon} alt="" width={64} height={64} densities={[1, 2]} />
+    <p class="meta">
+      <span class="status">{statusLabels[app.status]}</span>
+      {meta.map((item) => (
+        <>
+          <span class="ds-sep" aria-hidden="true">
+            ·
+          </span>
+          <span>{item}</span>
+        </>
+      ))}
+    </p>
+    <h1 class="name" id="app-name">
+      {app.name}
+    </h1>
+    <p class="category">{app.category}</p>
+    <p class="tagline">{app.tagline}</p>
+    <p class="ds-copy">{app.text}</p>
+
+    {app.status === 'available' ? (
+      <>
+        <div class="downloads">
+          <p class="downloads-label">{app.downloadsLabel}</p>
+          <ul class="download-list">
+            {app.downloads.map((d) => (
+              <li>
+                <a class="download" href={d.href}>
+                  <Download size={16} stroke-width={2} aria-hidden="true" />
+                  <span class="system">{d.system}</span>
+                  <span class="kind">{d.kind}</span>
+                  <span class="ds-sr-only">, {d.detail}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="note">
+            {app.installNote}{' '}
+            <a
+              class="ds-link"
+              href={app.installHelp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {app.installHelp.label}
+              <span class="ds-sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
+        </div>
+        <a class="ds-link source" href={app.source.href} target="_blank" rel="noopener noreferrer">
+          {app.source.label}
+          <ArrowUpRight size={14} stroke-width={2} aria-hidden="true" />
+          <span class="ds-sr-only">(opens in a new tab)</span>
+        </a>
+      </>
+    ) : (
+      <div class="upcoming" data-upcoming>
+        <p>{app.statusNote}</p>
+        <a class="ds-link source" href={app.follow.href} target="_blank" rel="noopener noreferrer">
+          {app.follow.label}
+          <ArrowUpRight size={14} stroke-width={2} aria-hidden="true" />
+          <span class="ds-sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    )}
+  </div>
+
+  <figure class="shot">
+    <div class:list={['frame', { phones: phone }]}>
+      {shots.map((shot, i) => (
+        <Image
+          class:list={{ phone }}
+          src={shot}
+          alt={app.screens.alts[i] ?? ''}
+          widths={phone ? [320, shot.width] : [640, 960, 1280, shot.width]}
+          sizes={
+            phone
+              ? '(min-width: 64rem) 18rem, calc(50vw - 2rem)'
+              : '(min-width: 64rem) 42rem, calc(100vw - 2.5rem)'
+          }
+          format="webp"
+        />
+      ))}
+    </div>
+    <figcaption>{app.screens.caption}</figcaption>
+  </figure>
+
+  <section class="features" aria-labelledby="features-title">
+    <h2 class="ds-sr-only" id="features-title">
+      Features
+    </h2>
+    <ul>
+      {app.features.map((feature) => (
+        <li>
+          <h3>{feature.title}</h3>
+          <p>{feature.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</article>
+
+<style>
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+
+  .summary :global(.icon) {
+    width: var(--space-16);
+    height: var(--space-16);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    font-size: var(--font-size-label);
+    color: var(--text-subtle);
+  }
+
+  .status {
+    font-weight: var(--font-weight-medium);
+    color: var(--text-strong);
+  }
+
+  .name {
+    margin-top: var(--space-4);
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-display-m);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.1;
+    color: var(--text-heading);
+  }
+
+  .category {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-body-s);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-link);
+  }
+
+  .tagline {
+    margin-top: var(--space-4);
+    font-size: var(--font-size-body-l);
+    line-height: var(--font-line-height-relaxed);
+    color: var(--text-body);
+    text-wrap: balance;
+  }
+
+  .ds-copy {
+    margin-top: var(--space-4);
+  }
+
+  .downloads {
+    margin-top: var(--space-8);
+  }
+
+  .downloads-label {
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-muted);
+  }
+
+  .download-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .download {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--fill-neutral);
+    color: var(--text-heading);
+    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .download:hover {
+    background: var(--fill-neutral-hover);
+  }
+
+  .download:focus-visible {
+    border-radius: var(--radius-md);
+  }
+
+  .system {
+    font-size: var(--font-size-body-s);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .kind {
+    font-size: var(--font-size-caption);
+    color: var(--text-muted);
+  }
+
+  .note {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-label);
+    line-height: var(--font-line-height-relaxed);
+    color: var(--text-muted);
+  }
+
+  .upcoming {
+    margin-top: var(--space-8);
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-lg);
+    /* white, not a tinted fill: the Red link keeps AA contrast on it */
+    background: var(--surface-card);
+    box-shadow: var(--shadow-ring-card);
+    font-size: var(--font-size-body-s);
+    line-height: var(--font-line-height-relaxed);
+    color: var(--text-body);
+  }
+
+  .upcoming .source {
+    margin-top: var(--space-3);
+  }
+
+  .source {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    margin-top: var(--space-6);
+    font-size: var(--font-size-body-s);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .frame {
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--surface-inverse);
+    box-shadow: var(--shadow-ring-card);
+  }
+
+  .frame :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Phone apps: the screens side by side on the same inverse media card. */
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .phones :global(img) {
+    border-radius: var(--radius-lg);
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-label);
+    line-height: var(--font-line-height-relaxed);
+    color: var(--text-muted);
+  }
+
+  .features ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--space-8);
+  }
+
+  .features li {
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  h3 {
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-heading);
+  }
+
+  .features p {
+    margin-top: var(--space-1-5);
+    font-size: var(--font-size-body-s);
+    line-height: var(--font-line-height-relaxed);
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .features ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .project {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--space-12) var(--space-16);
+      align-items: center;
+    }
+
+    .features {
+      grid-column: 1 / -1;
+    }
+
+    .features ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

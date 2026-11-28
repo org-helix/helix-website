@@ -1,6 +1,6 @@
 # helix-website
 
-Website for [Helix](https://github.com/org-helix): public-good software, free, open source and offline first. It presents the Helix projects, [Survix](https://github.com/org-helix/survix) and [netlix](https://github.com/org-helix/netlix), with a download for each.
+Website for [Helix](https://github.com/org-helix): free, open source software for every use, developers first. Native apps that work offline, with no account and no tracking. It presents every Helix app, [netlix](https://github.com/org-helix/netlix), [Survix](https://github.com/org-helix/survix) and codix, in a gallery, with a page for each and a download for those already released.
 
 A static site built with [Astro](https://astro.build) and TypeScript. It ships HTML, CSS and two small scripts, with self-hosted fonts: no cookies, no analytics, no third-party requests.
 
@@ -13,6 +13,17 @@ A static site built with [Astro](https://astro.build) and TypeScript. It ships H
   <img src="docs/screenshots/mobile-principles.png" width="260" alt="Principles panel on a phone: zero trackers, ads or lock-in">
   <img src="docs/screenshots/mobile-menu.png" width="260" alt="Mobile menu open">
 </p>
+
+<details>
+<summary>Apps gallery and an app's page</summary>
+
+![The apps gallery: one card per app with its icon, status, category and platforms](docs/screenshots/apps.png)
+
+![The netlix page: summary, downloads for each system and a screenshot of the app](docs/screenshots/app-netlix.png)
+
+![The Survix page: summary, the APK download and two phone screenshots side by side](docs/screenshots/app-survix.png)
+
+</details>
 
 <details>
 <summary>Full page on desktop</summary>
@@ -44,7 +55,7 @@ Before the first `npm run test:e2e` or `npm run screenshots`, install the browse
 ## Adding a project or a release
 
 - **New release** of a project: update its `version` in `src/content/site.ts`. Download links point at `releases/latest/download/…`, so they need no change.
-- **New project**: add its links to `links` and its copy to `projects` in `src/content/site.ts`, then render it with the `Project` component in `src/components/Projects.astro`. Add its checks to `tests/unit/content.test.ts` and `tests/e2e/home.spec.ts`.
+- **New app**: add its links to `links` and an entry to `apps` in `src/content/site.ts`, its icon (256 px, in `src/assets/apps/`) and screenshots to `src/content/media.ts`. The gallery, the home page and `/apps/<slug>/` pick it up, and the generic tests in `tests/unit/content.test.ts` and `tests/e2e/apps.spec.ts` cover it.
 
 ## Deployment
 
@@ -56,16 +67,18 @@ The site is served under `/helix-website/`, set as `base` in `astro.config.mjs`.
 
 ```
 src/
-  content/site.ts      All copy and links. Edit text here, not in components.
+  content/site.ts      All copy and links, and the list of apps. Edit text here, not in components.
+  content/media.ts     Icon and screenshot of each app (adding an app means an entry in both files).
   styles/
     dusk/tokens.css    Dusk DS tokens, copied verbatim. Never edit here.
     theme.css          Helix palette and semantic colour tokens. The only place colours are defined.
     global.css         Reset and shared .ds-* classes.
-  components/          One file per section, plus Button, Icon, Logo, Project, SectionIntro.
-  assets/              Images processed at build time (netlix.png, survix-*.png → responsive WebP).
+  components/          One file per section, plus Button, Icon, Logo, SectionIntro, and AppCard,
+                       AppGrid, AppDetail for the apps.
+  assets/              Images processed at build time: app screenshots → responsive WebP, apps/ icons.
   scripts/             Header behaviour and the pixel-art illustration.
   lib/color.ts         Colour parsing and WCAG contrast helpers.
-  pages/               index and 404.
+  pages/               index, 404, apps/index (the gallery) and apps/[slug] (one page per app).
 tests/
   unit/                Palette, contrast, content rules, colour helpers.
   e2e/                 Rendering, navigation, privacy promise, accessibility.

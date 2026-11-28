@@ -1,0 +1,145 @@
+---
+/*
+ * One app in the gallery: the whole card links to the app's page.
+ * Dusk link card (radius 16 + 1px ring, no shadow, hover fill and lift), with the app icon on top.
+ */
+import { Image } from 'astro:assets';
+import { mediaFor } from '../content/media';
+import { pages, statusLabels, type App } from '../content/site';
+import { withBase } from '../lib/url';
+
+interface Props {
+  app: App;
+  /** h2 on the gallery page, h3 inside a home-page section. */
+  headingLevel?: 2 | 3;
+}
+
+const { app, headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+const { icon } = mediaFor(app.slug);
+const meta =
+  app.status === 'available' ? [`Version ${app.version}`, ...app.platforms] : app.platforms;
+---
+
+<a class="card" href={withBase(pages.app(app.slug))}>
+  <span class="top">
+    <Image class="icon" src={icon} alt="" width={48} height={48} densities={[1, 2]} />
+    <span class:list={['status', `status--${app.status}`]}>
+      <span class="dot" aria-hidden="true"></span>
+      {statusLabels[app.status]}
+    </span>
+  </span>
+  <Heading class="name">{app.name}</Heading>
+  <span class="category">{app.category}</span>
+  <span class="tagline">{app.tagline}</span>
+  <span class="meta">
+    {meta.map((item, i) => (
+      <>
+        {i > 0 && (
+          <span class="ds-sep" aria-hidden="true">
+            ·
+          </span>
+        )}
+        <span>{item}</span>
+      </>
+    ))}
+  </span>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-ring-card);
+    transition:
+      background-color var(--motion-duration-fast) var(--motion-easing-standard),
+      translate var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .card:hover {
+    background: var(--surface-card-hover);
+  }
+
+  .card:focus-visible {
+    border-radius: var(--radius-xl);
+  }
+
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .card :global(.icon) {
+    width: var(--space-12);
+    height: var(--space-12);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--fill-neutral);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-strong);
+  }
+
+  .dot {
+    width: var(--space-1-5);
+    height: var(--space-1-5);
+    border-radius: var(--radius-full);
+    background: var(--text-decorative);
+  }
+
+  .status--available .dot {
+    background: var(--accent-primary);
+  }
+
+  .name {
+    margin-top: var(--space-6);
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.15;
+    color: var(--text-heading);
+  }
+
+  .category {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-link);
+  }
+
+  .tagline {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-body-s);
+    line-height: var(--font-line-height-relaxed);
+    color: var(--text-body);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-6);
+    font-size: var(--font-size-caption);
+    color: var(--text-subtle);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover {
+      translate: 0 var(--motion-distance-hover-lift);
+    }
+  }
+</style>
