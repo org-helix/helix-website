@@ -10,6 +10,7 @@ export const links = {
   repositories: 'https://github.com/orgs/org-helix/repositories',
   contributing: 'https://github.com/org-helix/.github/issues',
   netlix: 'https://github.com/org-helix/netlix',
+  codix: 'https://github.com/org-helix/codix',
   // Release files have no version in their name, so this always serves the newest.
   netlixFiles: 'https://github.com/org-helix/netlix/releases/latest/download',
   netlixInstallHelp: 'https://github.com/org-helix/netlix#download',
@@ -238,8 +239,9 @@ export const apps: readonly App[] = [
     tagline: 'A plain, fast code editor that stays out of your way.',
     text: 'Open a folder, browse its files, edit them with syntax colouring and run a terminal in it. A single native app, with no account, no telemetry and no network access.',
     platforms: ['Windows', 'macOS', 'Linux'],
-    statusNote: 'codix is not released yet, so there is nothing to download for now.',
-    follow: { label: 'Follow Helix on GitHub', href: links.organisation },
+    statusNote:
+      'codix is not released yet, so there is nothing to download for now. Its source code is public: you can build it, follow it or report an issue.',
+    follow: { label: 'Read the source', href: links.codix },
     screens: {
       device: 'desktop',
       alts: [
