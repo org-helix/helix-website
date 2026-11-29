@@ -4,7 +4,7 @@ Website for [Helix](https://github.com/org-helix): free, open source software fo
 
 A static site built with [Astro](https://astro.build) and TypeScript. It ships HTML, CSS and two small scripts, with self-hosted fonts: no cookies, no analytics, no third-party requests.
 
-**Live site: <https://org-helix.github.io/helix-website/>**
+**Live site: <https://openhelix.dev>**
 
 ![Helix home page on desktop: the headline "Software for those tech leaves behind." beside a pixel-art sunset](docs/screenshots/desktop.png)
 

@@ -5,7 +5,7 @@ import { withBase } from '../lib/url';
 import Button from './Button.astro';
 import Logo from './Logo.astro';
 
-// Nav entries are base-relative: '#focus' becomes /helix-website/#focus, so they work from every page.
+// Nav entries are base-relative: '#focus' becomes /#focus, so they work from every page.
 const inApps = Astro.url.pathname.startsWith(withBase(pages.apps));
 const items = nav.map((item) => ({
   ...item,

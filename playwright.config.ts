@@ -5,7 +5,7 @@ import { withBase } from './src/lib/url';
 // Not 4321: a dev server left running there must never be tested in place of the build.
 const PORT = 4323;
 const isCI = Boolean(process.env['CI']);
-// The site is served under its base path (/helix-website/), exactly as on GitHub Pages.
+// The site is served under its base path (`base` in astro.config.mjs), exactly as on GitHub Pages.
 // Tests navigate with relative URLs ('./', './404') so they follow it.
 const BASE_URL = `http://localhost:${PORT}${withBase('', astroConfig.base ?? '/')}`;
 

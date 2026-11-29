@@ -3,11 +3,11 @@ import { defineConfig } from 'astro/config';
 
 // Static output, no client framework: the site ships HTML, CSS and two small scripts.
 //
-// Published on GitHub Pages as a project site: https://org-helix.github.io/helix-website/
-// Internal links go through withBase() (src/lib/url.ts). With a custom domain,
-// set `site` to that domain and `base` to '/'.
+// Published on GitHub Pages under the custom domain https://openhelix.dev (see public/CNAME),
+// so the site lives at the domain root. Internal links still go through withBase()
+// (src/lib/url.ts): to publish under a sub-path again, only `base` has to change.
 export default defineConfig({
-  site: 'https://org-helix.github.io',
-  base: '/helix-website',
+  site: 'https://openhelix.dev',
+  base: '/',
   server: { port: 4321 },
 });

@@ -23,11 +23,15 @@ test.describe('desktop navigation', () => {
     await expect(page.locator(first.href)).toBeInViewport();
   });
 
-  test('brings a section link back to the home page from another page', async ({ page }) => {
+  test('brings a section link back to the home page from another page', async ({
+    page,
+    baseURL,
+  }) => {
     const [first] = nav;
+    const basePath = new URL(baseURL ?? '').pathname;
     await page.goto('./apps/');
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link').first().click();
-    await expect(page).toHaveURL(new RegExp(`/helix-website/${first.href}$`));
+    await expect(page).toHaveURL(new RegExp(`${basePath}${first.href}$`));
     await expect(page.locator(first.href)).toBeInViewport();
   });
 });

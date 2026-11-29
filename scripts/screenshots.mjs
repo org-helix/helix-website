@@ -10,7 +10,7 @@ import astroConfig from '../astro.config.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const outDir = new URL('../docs/screenshots/', import.meta.url);
 const port = 4322; // not 4321, so a running dev server does not get in the way
-// The site is served under its base path (/helix-website/), as on GitHub Pages.
+// The site is served under its base path (`base` in astro.config.mjs), as on GitHub Pages.
 const url = `http://localhost:${port}${(astroConfig.base ?? '/').replace(/\/+$/, '')}/`;
 
 // The two reference sizes of the design system. Mobile is captured at 2× so it stays sharp in the README.
