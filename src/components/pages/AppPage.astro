@@ -1,0 +1,55 @@
+---
+/* One app's page, in the page's language (routes: apps/[slug].astro, fr/apps/[slug].astro). */
+import { ArrowLeft } from '@lucide/astro';
+import { getContent, pages } from '../../content/site';
+import Base from '../../layouts/Base.astro';
+import { localeHref, localeOf } from '../../lib/i18n';
+import { ogImage } from '../../lib/meta';
+import AppDetail from '../AppDetail.astro';
+
+interface Props {
+  slug: string;
+}
+
+const locale = localeOf(Astro.url.pathname);
+const { apps, appsPage, site, ui } = getContent(locale);
+const app = apps.find((a) => a.slug === Astro.props.slug);
+if (!app) throw new Error(`No app "${Astro.props.slug}" in the ${locale} content`);
+---
+
+<Base
+  title={`${ui.appTitle.replace('{name}', app.name).replace('{category}', app.category.toLowerCase())} — ${site.name}`}
+  description={app.text}
+  image={ogImage(locale, app.slug)}
+  imageAlt={`${app.name}: ${app.tagline}`}
+>
+  <section class="page">
+    <div class="ds-container">
+      <nav class="crumbs" aria-label={ui.breadcrumb}>
+        <a class="ds-link ds-link--quiet" href={localeHref(locale, pages.apps)}>
+          <ArrowLeft size={14} stroke-width={2} aria-hidden="true" />
+          {appsPage.back}
+        </a>
+      </nav>
+      <AppDetail app={app} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: calc(var(--size-header) + var(--space-10));
+    padding-bottom: var(--section-pb-last);
+  }
+
+  .crumbs {
+    margin-bottom: var(--space-8);
+    font-size: var(--font-size-label);
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+  }
+</style>

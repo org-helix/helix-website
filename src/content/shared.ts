@@ -1,0 +1,69 @@
+/**
+ * What is the same in every language: links, page paths, locales and the shape of an app.
+ * The copy itself lives in en.ts and fr.ts.
+ */
+
+export const locales = ['en', 'fr'] as const;
+export type Locale = (typeof locales)[number];
+/** Served at the site root; the other locales get a prefix (/fr/…). */
+export const defaultLocale: Locale = 'en';
+
+export type IconName = 'code' | 'network' | 'wifi-off' | 'folder-git' | 'message-circle' | 'users';
+
+export const links = {
+  organisation: 'https://github.com/org-helix',
+  repositories: 'https://github.com/orgs/org-helix/repositories',
+  contributing: 'https://github.com/org-helix/.github/issues',
+  netlix: 'https://github.com/org-helix/netlix',
+  codix: 'https://github.com/org-helix/codix',
+  // Release files have no version in their name, so this always serves the newest.
+  netlixFiles: 'https://github.com/org-helix/netlix/releases/latest/download',
+  netlixInstallHelp: 'https://github.com/org-helix/netlix#download',
+  survix: 'https://github.com/org-helix/survix',
+  // Same rule as netlix: the APK name has no version, so this always serves the newest.
+  survixFiles: 'https://github.com/org-helix/survix/releases/latest/download',
+  survixInstallHelp: 'https://github.com/org-helix/survix#install',
+} as const;
+
+/**
+ * Internal pages, relative to the site's base path and to the locale:
+ * resolve them with localeHref() (src/lib/i18n.ts).
+ */
+export const pages = {
+  home: '',
+  apps: 'apps/',
+  app: (slug: string) => `apps/${slug}/`,
+} as const;
+
+export type AppStatus = 'available' | 'in-development';
+
+interface AppBase {
+  /** Lowercase, used in the URL: apps/<slug>/. Its images are in src/content/media.ts. */
+  slug: string;
+  name: string;
+  category: string;
+  tagline: string;
+  text: string;
+  platforms: readonly string[];
+  /** Screenshots in the order of src/content/media.ts: one desktop window, or phone screens side by side. */
+  screens: { device: 'desktop' | 'phone'; alts: readonly string[]; caption: string };
+  features: readonly { title: string; text: string }[];
+}
+
+export interface AvailableApp extends AppBase {
+  status: 'available';
+  version: string;
+  downloadsLabel: string;
+  downloads: readonly { system: string; kind: string; detail: string; href: string }[];
+  installNote: string;
+  installHelp: { label: string; href: string };
+  source: { label: string; href: string };
+}
+
+export interface UpcomingApp extends AppBase {
+  status: 'in-development';
+  statusNote: string;
+  follow: { label: string; href: string };
+}
+
+export type App = AvailableApp | UpcomingApp;

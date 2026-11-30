@@ -12,5 +12,11 @@ export default defineConfig({
   base: '/',
   server: { port: 4321 },
   // sitemap-index.xml for search engines; the 404 page is left out.
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') })],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.endsWith('/404/'),
+      // English at the root, French under /fr/: each page lists its translation.
+      i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } },
+    }),
+  ],
 });

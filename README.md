@@ -21,6 +21,8 @@ A static site built with [Astro](https://astro.build) and TypeScript. It ships H
 
 ![The netlix page: summary, downloads for each system and a screenshot of the app](docs/screenshots/app-netlix.png)
 
+![The French home page: “Des outils libres pour ceux qui codent.”, with the EN link in the header](docs/screenshots/desktop-fr.png)
+
 ![The Survix page: summary, the APK download and two phone screenshots side by side](docs/screenshots/app-survix.png)
 
 </details>
@@ -54,8 +56,14 @@ Before the first `npm run test:e2e` or `npm run screenshots`, install the browse
 
 ## Adding a project or a release
 
-- **New release** of a project: update its `version` in `src/content/site.ts`. Download links point at `releases/latest/download/…`, so they need no change.
-- **New app**: add its links to `links` and an entry to `apps` in `src/content/site.ts`, its icon (256 px, in `src/assets/apps/`) and screenshots to `src/content/media.ts`. The gallery, the home page and `/apps/<slug>/` pick it up, and the generic tests in `tests/unit/content.test.ts` and `tests/e2e/apps.spec.ts` cover it.
+- **New release** of a project: update its `version` in `src/content/en.ts` and `src/content/fr.ts`. Download links point at `releases/latest/download/…`, so they need no change.
+- **New app**: add its links to `links` in `src/content/shared.ts`, an entry to `apps` in both `en.ts` and `fr.ts`, its icon (256 px, in `src/assets/apps/`) and screenshots to `src/content/media.ts`. The gallery, the home page, `/apps/<slug>/`, `/fr/apps/<slug>/` and the share images pick it up, and the generic tests in `tests/unit/content.test.ts` and `tests/e2e/apps.spec.ts` cover it.
+
+## Languages
+
+The site is in English at the root and in French under `/fr/`, page for page. Every text lives in `src/content/en.ts` and `src/content/fr.ts`, which have the same shape: TypeScript fails the build when a text is missing in one of them, and a unit test fails when a French text is left in English or when an app's version, platforms or links differ between the two. Each page links to its translation (the **FR** / **EN** link in the header, and `hreflang` for search engines). There is no automatic redirect: the site sets no cookie and runs no script for that.
+
+French copy follows French typography: a no-break space before `:`, `;`, `?`, `!` and inside « guillemets ».
 
 ## Deployment
 
@@ -67,7 +75,10 @@ The site is served under `/helix-website/`, set as `base` in `astro.config.mjs`.
 
 ```
 src/
-  content/site.ts      All copy and links, and the list of apps. Edit text here, not in components.
+  content/en.ts        All the English copy, including the list of apps. Edit text here, not in components.
+  content/fr.ts        The same in French, with the same shape.
+  content/shared.ts    What both languages share: links, page paths, the shape of an app.
+  content/site.ts      Entry point: getContent(locale).
   content/media.ts     Icon and screenshot of each app (adding an app means an entry in both files).
   styles/
     dusk/tokens.css    Dusk DS tokens, copied verbatim. Never edit here.
@@ -81,8 +92,11 @@ src/
   lib/color.ts         Colour parsing and WCAG contrast helpers.
   lib/tokens.ts        Reads the CSS tokens outside the browser (contrast tests, share images).
   lib/og.ts            Draws the 1200 × 630 share images with Satori and Sharp, in the site's palette.
-  pages/               index, 404, apps/index (the gallery) and apps/[slug] (one page per app),
-                       og/[...path].png (share images: og/default.png, og/apps/<slug>.png).
+  components/pages/    The body of each page, shared by both languages.
+  lib/i18n.ts          Locale of a page and links in a locale (localeHref, translatePath).
+  pages/               index, apps/index (the gallery), apps/[slug] (one page per app), the same
+                       under fr/, a 404 in both languages, and og/[...path].png (share images:
+                       og/default.png, og/apps/<slug>.png, and the same under og/fr/).
 tests/
   unit/                Palette, contrast, content rules, colour helpers.
   e2e/                 Rendering, navigation, privacy promise, accessibility.

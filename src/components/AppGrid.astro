@@ -1,6 +1,7 @@
 ---
 /* The app gallery: one card per app, 1 → 2 → 3 columns. */
-import { apps } from '../content/site';
+import { getContent } from '../content/site';
+import { localeOf } from '../lib/i18n';
 import AppCard from './AppCard.astro';
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { headingLevel = 2 } = Astro.props;
+const { apps } = getContent(localeOf(Astro.url.pathname));
 ---
 
 <ul class="gallery" data-gallery>

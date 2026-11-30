@@ -4,7 +4,9 @@
  * Dusk: extrapolé — mirror of .ds-panel-light (radius 28) for a light canvas: the panel is dark ink,
  * and the brand gradient sits along its bottom edge, below the text, so copy never overlaps it.
  */
-import { principles } from '../content/site';
+import { getContent } from '../content/site';
+import { localeOf } from '../lib/i18n';
+const { principles } = getContent(localeOf(Astro.url.pathname));
 ---
 
 <section class="ds-section" id="principles">

@@ -1,55 +1,10 @@
 ---
-import { ArrowLeft } from '@lucide/astro';
 import type { GetStaticPaths } from 'astro';
-import AppDetail from '../../components/AppDetail.astro';
-import Base from '../../layouts/Base.astro';
-import { appsPage, apps, pages, site, type App } from '../../content/site';
-import { ogImage } from '../../lib/meta';
-import { withBase } from '../../lib/url';
+import AppPage from '../../components/pages/AppPage.astro';
+import { getContent } from '../../content/site';
 
 export const getStaticPaths = (() =>
-  apps.map((app) => ({ params: { slug: app.slug }, props: { app } }))) satisfies GetStaticPaths;
-
-interface Props {
-  app: App;
-}
-
-const { app } = Astro.props;
+  getContent('en').apps.map((app) => ({ params: { slug: app.slug } }))) satisfies GetStaticPaths;
 ---
 
-<Base
-  title={`${app.name}: ${app.category.toLowerCase()} — ${site.name}`}
-  description={app.text}
-  image={ogImage(app.slug)}
-  imageAlt={`${app.name}: ${app.tagline}`}
->
-  <section class="page">
-    <div class="ds-container">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a class="ds-link ds-link--quiet" href={withBase(pages.apps)}>
-          <ArrowLeft size={14} stroke-width={2} aria-hidden="true" />
-          {appsPage.back}
-        </a>
-      </nav>
-      <AppDetail app={app} />
-    </div>
-  </section>
-</Base>
-
-<style>
-  .page {
-    padding-top: calc(var(--size-header) + var(--space-10));
-    padding-bottom: var(--section-pb-last);
-  }
-
-  .crumbs {
-    margin-bottom: var(--space-8);
-    font-size: var(--font-size-label);
-  }
-
-  .crumbs a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1-5);
-  }
-</style>
+<AppPage slug={Astro.params.slug} />

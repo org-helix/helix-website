@@ -1,9 +1,12 @@
 ---
 /* Dusk link cards: whole block clickable, radius 12, padding 24, at most one accent card per row. */
 import { ArrowUpRight } from '@lucide/astro';
-import { community } from '../content/site';
+import { getContent } from '../content/site';
+import { localeOf } from '../lib/i18n';
 import Icon from './Icon.astro';
 import SectionIntro from './SectionIntro.astro';
+
+const { community, ui } = getContent(localeOf(Astro.url.pathname));
 ---
 
 <section class="ds-section" id="community">
@@ -24,7 +27,7 @@ import SectionIntro from './SectionIntro.astro';
               <ArrowUpRight class="external" size={14} stroke-width={2} aria-hidden="true" />
             </span>
             <span class="text">{card.text}</span>
-            <span class="ds-sr-only">(opens in a new tab)</span>
+            <span class="ds-sr-only">{ui.newTab}</span>
           </a>
         </li>
       ))}
