@@ -51,3 +51,12 @@ export function contrastRatio(fg: RGBA, bg: RGBA): number {
   const b = luminance(bg);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
+
+/** `#rrggbb`, or `#rrggbbaa` when translucent. */
+export function toHex([r, g, b, a]: RGBA): string {
+  const byte = (v: number) =>
+    Math.round(Math.min(255, Math.max(0, v)))
+      .toString(16)
+      .padStart(2, '0');
+  return `#${byte(r)}${byte(g)}${byte(b)}${a < 1 ? byte(a * 255) : ''}`;
+}

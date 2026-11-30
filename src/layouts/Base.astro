@@ -5,14 +5,31 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { site } from '../content/site';
+import { ogImage } from '../lib/meta';
 import { withBase } from '../lib/url';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Base-relative path of the share image; the site's default one when left out. */
+  image?: string;
+  /** Alternative text of the share image. */
+  imageAlt?: string;
+  /** False for pages search engines should skip (the 404). */
+  index?: boolean;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const {
+  title = site.title,
+  description = site.description,
+  image = ogImage(),
+  imageAlt = site.title,
+  index = true,
+} = Astro.props;
+
+// Absolute URLs, as social networks and search engines need them.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(withBase(image), Astro.site).href;
 ---
 
 <!doctype html>
@@ -26,6 +43,15 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {index ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <link rel="sitemap" href={withBase('sitemap-index.xml')} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
   </head>
   <body>

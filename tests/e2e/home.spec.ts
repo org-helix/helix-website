@@ -125,6 +125,25 @@ for (const route of routes) {
       expect(results.violations).toEqual([]);
     });
 
+    test('has a canonical URL and a share image that loads', async ({ page, request }) => {
+      await page.goto(route);
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+      expect(canonical).toMatch(/^https:\/\//);
+      expect(new URL(canonical ?? '').pathname).toBe(new URL(page.url()).pathname);
+      expect(await page.locator('meta[property="og:url"]').getAttribute('content')).toBe(canonical);
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+        'content',
+        'summary_large_image',
+      );
+
+      const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+      expect(image).toMatch(/^https:\/\/.+\.png$/);
+      // The absolute URL points at the production host: fetch the same path from the build.
+      const response = await request.get(`.${new URL(image ?? '').pathname}`);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toContain('image/png');
+    });
+
     test('internal links and assets stay under the base path', async ({ page, baseURL }) => {
       await page.goto(route);
       const basePath = new URL(baseURL ?? '').pathname;
@@ -138,3 +157,20 @@ for (const route of routes) {
     });
   });
 }
+
+test('lists every page in the sitemap, and robots.txt points to it', async ({ request }) => {
+  const robots = await (await request.get('./robots.txt')).text();
+  expect(robots).toContain('Sitemap: https://openhelix.dev/sitemap-index.xml');
+
+  const index = await (await request.get('./sitemap-index.xml')).text();
+  const sitemaps = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] ?? '');
+  const pages: string[] = [];
+  for (const sitemap of sitemaps) {
+    const xml = await (await request.get(`.${new URL(sitemap).pathname}`)).text();
+    pages.push(
+      ...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1] ?? '').pathname),
+    );
+  }
+  for (const route of routes) expect(pages).toContain(route.replace(/^\./, ''));
+  expect(pages.some((page) => page.includes('404'))).toBe(false);
+});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { composite, contrastRatio, luminance, parseColor } from '../../src/lib/color';
+import { composite, contrastRatio, luminance, parseColor, toHex } from '../../src/lib/color';
 
 describe('parseColor', () => {
   it('parses 6-digit and 3-digit hex', () => {
@@ -42,5 +42,15 @@ describe('contrast', () => {
   it('composites a translucent foreground before measuring', () => {
     expect(composite([0, 0, 0, 0.5], white)).toEqual([127.5, 127.5, 127.5, 1]);
     expect(contrastRatio([0, 0, 0, 0], white)).toBe(1);
+  });
+});
+
+describe('toHex', () => {
+  it('round-trips opaque and translucent colours', () => {
+    for (const value of ['#b24e30', '#faf6ed', '#000000']) {
+      const rgba = parseColor(value);
+      expect(rgba && toHex(rgba)).toBe(value);
+    }
+    expect(toHex([50, 41, 33, 0.5])).toBe('#32292180');
   });
 });

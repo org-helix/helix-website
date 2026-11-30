@@ -75,10 +75,14 @@ src/
     global.css         Reset and shared .ds-* classes.
   components/          One file per section, plus Button, Icon, Logo, SectionIntro, and AppCard,
                        AppGrid, AppDetail for the apps.
-  assets/              Images processed at build time: app screenshots → responsive WebP, apps/ icons.
+  assets/              Images processed at build time: app screenshots → responsive WebP, apps/ icons,
+                       fonts/ (TTF, only for the share images).
   scripts/             Header behaviour and the pixel-art illustration.
   lib/color.ts         Colour parsing and WCAG contrast helpers.
-  pages/               index, 404, apps/index (the gallery) and apps/[slug] (one page per app).
+  lib/tokens.ts        Reads the CSS tokens outside the browser (contrast tests, share images).
+  lib/og.ts            Draws the 1200 × 630 share images with Satori and Sharp, in the site's palette.
+  pages/               index, 404, apps/index (the gallery) and apps/[slug] (one page per app),
+                       og/[...path].png (share images: og/default.png, og/apps/<slug>.png).
 tests/
   unit/                Palette, contrast, content rules, colour helpers.
   e2e/                 Rendering, navigation, privacy promise, accessibility.
@@ -108,6 +112,10 @@ Two rules are enforced by tests:
 ## Contributing
 
 Questions, ideas and bug reports are welcome in the [issues](https://github.com/org-helix/helix-website/issues). Before sending a change, read the [Helix contributing guide](https://github.com/org-helix/.github/blob/main/CONTRIBUTING.md) and run `npm run verify`.
+
+## Sharing and search engines
+
+Every page has a canonical URL, an Open Graph image and a large Twitter card, all with absolute URLs built from `site` in `astro.config.mjs`. The share images are drawn at build time, one for the site and one per app, so adding an app adds its image. `sitemap-index.xml` (by `@astrojs/sitemap`) lists every page but the 404, and `public/robots.txt` points to it.
 
 ## License
 

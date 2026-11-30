@@ -1,4 +1,5 @@
 // @ts-check
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 // Static output, no client framework: the site ships HTML, CSS and two small scripts.
@@ -10,4 +11,6 @@ export default defineConfig({
   site: 'https://openhelix.dev',
   base: '/',
   server: { port: 4321 },
+  // sitemap-index.xml for search engines; the 404 page is left out.
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') })],
 });
