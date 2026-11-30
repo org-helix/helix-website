@@ -366,7 +366,7 @@ export const footer = {
     },
     {
       title: 'Licences',
-      text: 'Helix software is free and open source, released under the GNU GPL, version 3.',
+      text: 'Helix software is free and open source. Each repository states its own licence, most often the GNU GPL, version 3.',
     },
     {
       title: 'Privacy',
