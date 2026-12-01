@@ -240,14 +240,37 @@ const apps: readonly App[] = [
   {
     slug: 'codix',
     name: 'codix',
-    status: 'in-development',
+    status: 'available',
     category: 'Code editor',
+    // Update with each release (see github.com/org-helix/codix/releases).
+    version: '0.1.0',
     tagline: 'A plain, fast code editor that stays out of your way.',
-    text: 'Open a folder, browse its files, edit them with syntax colouring and run a terminal in it. A single native app, with no account, no telemetry and no network access.',
+    text: 'Open a folder, browse its files, edit and search them with syntax colouring, and run a terminal in it. A single native app, with no account, no telemetry and no network access.',
     platforms: ['Windows', 'macOS', 'Linux'],
-    statusNote:
-      'codix is not released yet, so there is nothing to download for now. Its source code is public: you can build it, follow it or report an issue.',
-    follow: { label: 'Read the source', href: links.codix },
+    downloadsLabel: 'Download, one file per system',
+    downloads: [
+      {
+        system: 'Windows',
+        kind: 'Installer',
+        detail: 'Windows 10 and 11',
+        href: `${links.codixFiles}/codix-windows-setup.exe`,
+      },
+      {
+        system: 'macOS',
+        kind: 'Disk image',
+        detail: 'macOS 11 or later, Apple Silicon and Intel',
+        href: `${links.codixFiles}/codix-macos.dmg`,
+      },
+      {
+        system: 'Linux',
+        kind: 'AppImage',
+        detail: 'Most x86-64 distributions',
+        href: `${links.codixFiles}/codix-linux.AppImage`,
+      },
+    ],
+    installNote: 'Not code-signed yet, so Windows and macOS ask for confirmation the first time.',
+    installHelp: { label: 'How to install', href: links.codixInstallHelp },
+    source: { label: 'Read the source', href: links.codix },
     screens: {
       device: 'desktop',
       alts: [
@@ -265,8 +288,8 @@ const apps: readonly App[] = [
         text: 'Several terminals in the bottom panel, started in the open folder, with colours, full-screen programs and scrollback.',
       },
       {
-        title: 'Every command by name',
-        text: 'A command palette finds every command and setting, and every keyboard shortcut can be changed.',
+        title: 'Find everywhere',
+        text: 'Find and replace in the file, go to a line, or search every file of the folder and jump to a match.',
       },
       {
         title: 'Extensions',
@@ -279,7 +302,7 @@ const apps: readonly App[] = [
 /** The apps section of the home page: a preview of the gallery. */
 const projects = {
   eyebrow: 'Apps',
-  title: 'Three apps out, more on the way.',
+  title: 'Four apps out, more on the way.',
   copy: 'Every Helix app follows the same rules: free, native, works offline, no account.',
   more: { label: 'See all apps', href: pages.apps },
 } as const;
