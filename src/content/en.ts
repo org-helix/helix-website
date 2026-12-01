@@ -177,6 +177,67 @@ const apps: readonly App[] = [
     ],
   },
   {
+    slug: 'hertx',
+    name: 'hertx',
+    status: 'available',
+    category: 'Beat maker',
+    // Update with each release (see github.com/org-helix/hertx/releases).
+    version: '0.1.0',
+    tagline: 'Make beats with a free studio, no licence to buy.',
+    text: 'A beat-making studio in the spirit of FL Studio’s channel rack. Put sounds on the rack, click steps to make a pattern, chain patterns into a song, mix them, and export a WAV.',
+    platforms: ['Windows', 'macOS', 'Linux'],
+    downloadsLabel: 'Download, one file per system',
+    downloads: [
+      {
+        system: 'Windows',
+        kind: 'Installer',
+        detail: 'Windows 10 and 11',
+        href: `${links.hertxFiles}/hertx-windows-setup.exe`,
+      },
+      {
+        system: 'macOS',
+        kind: 'Disk image',
+        detail: 'macOS 11 or later, Apple Silicon and Intel',
+        href: `${links.hertxFiles}/hertx-macos.dmg`,
+      },
+      {
+        system: 'Linux',
+        kind: 'AppImage',
+        detail: 'Most x86-64 distributions',
+        href: `${links.hertxFiles}/hertx-linux.AppImage`,
+      },
+    ],
+    installNote: 'Not code-signed yet, so Windows and macOS ask for confirmation the first time.',
+    installHelp: { label: 'How to install', href: links.hertxInstallHelp },
+    source: { label: 'Read the source', href: links.hertx },
+    screens: {
+      device: 'desktop',
+      alts: [
+        'hertx playing its starter beat: the sample browser on the left, a rack of eight drum sounds with their steps in the middle, the playing step outlined, and the mixer below with its level meters moving.',
+      ],
+      caption:
+        'hertx in its dark theme, with French menus. English and a light theme are under View.',
+    },
+    features: [
+      {
+        title: 'A kit out of the box',
+        text: 'Kick, clap, snare, hats, rim, tom and 808, synthesised by hertx itself. A new project starts with a beat.',
+      },
+      {
+        title: 'Steps on the beat',
+        text: 'Click or paint steps, set their velocity, and add swing. Every step plays on its exact sample, at any tempo.',
+      },
+      {
+        title: 'Patterns, song and mixer',
+        text: 'Chain patterns into a song, and mix eight tracks with faders, pan, mute, solo and level meters.',
+      },
+      {
+        title: 'Your samples, your file',
+        text: 'Drag in WAV, FLAC, MP3 or Ogg files, save the project, and export the track as a WAV.',
+      },
+    ],
+  },
+  {
     slug: 'codix',
     name: 'codix',
     status: 'in-development',
@@ -218,7 +279,7 @@ const apps: readonly App[] = [
 /** The apps section of the home page: a preview of the gallery. */
 const projects = {
   eyebrow: 'Apps',
-  title: 'Two apps out, more on the way.',
+  title: 'Three apps out, more on the way.',
   copy: 'Every Helix app follows the same rules: free, native, works offline, no account.',
   more: { label: 'See all apps', href: pages.apps },
 } as const;

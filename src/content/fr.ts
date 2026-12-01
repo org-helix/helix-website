@@ -174,6 +174,67 @@ export const fr: Content = {
       ],
     },
     {
+      slug: 'hertx',
+      name: 'hertx',
+      status: 'available',
+      category: 'Studio de beats',
+      version: '0.1.0',
+      tagline: 'Faire des beats avec un studio libre, sans licence à acheter.',
+      text: 'Un studio de beats dans l’esprit du channel rack de FL Studio. Placez des sons sur le rack, cliquez des pas pour faire un pattern, enchaînez les patterns en morceau, mixez-les et exportez un WAV.',
+      platforms: ['Windows', 'macOS', 'Linux'],
+      downloadsLabel: 'Télécharger, un fichier par système',
+      downloads: [
+        {
+          system: 'Windows',
+          kind: 'Installateur',
+          detail: 'Windows 10 et 11',
+          href: `${links.hertxFiles}/hertx-windows-setup.exe`,
+        },
+        {
+          system: 'macOS',
+          kind: 'Image disque',
+          detail: 'macOS 11 ou plus récent, Apple Silicon et Intel',
+          href: `${links.hertxFiles}/hertx-macos.dmg`,
+        },
+        {
+          system: 'Linux',
+          kind: 'AppImage',
+          detail: 'La plupart des distributions x86-64',
+          href: `${links.hertxFiles}/hertx-linux.AppImage`,
+        },
+      ],
+      installNote:
+        'Pas encore signé, donc Windows et macOS demandent une confirmation la première fois.',
+      installHelp: { label: 'Comment l’installer', href: links.hertxInstallHelp },
+      source: { label: 'Lire le code source', href: links.hertx },
+      screens: {
+        device: 'desktop',
+        alts: [
+          'hertx en train de jouer son beat de départ : le navigateur de samples à gauche, un rack de huit sons de batterie avec leurs pas au centre, le pas joué entouré, et le mixeur en bas avec ses vumètres en mouvement.',
+        ],
+        caption:
+          'hertx en thème sombre, avec ses menus en français. L’anglais et le thème clair sont dans Affichage.',
+      },
+      features: [
+        {
+          title: 'Un kit prêt à jouer',
+          text: 'Kick, clap, snare, hats, rim, tom et 808, synthétisés par hertx lui-même. Un nouveau projet démarre avec un beat.',
+        },
+        {
+          title: 'Des pas dans le temps',
+          text: 'Cliquez ou peignez des pas, réglez leur vélocité et ajoutez du swing. Chaque pas tombe sur l’échantillon exact, à tout tempo.',
+        },
+        {
+          title: 'Patterns, morceau et mixeur',
+          text: 'Enchaînez les patterns en morceau et mixez huit pistes avec faders, panoramique, mute, solo et vumètres.',
+        },
+        {
+          title: 'Vos samples, votre fichier',
+          text: 'Glissez des fichiers WAV, FLAC, MP3 ou Ogg, enregistrez le projet et exportez le morceau en WAV.',
+        },
+      ],
+    },
+    {
       slug: 'codix',
       name: 'codix',
       status: 'in-development',
@@ -215,7 +276,7 @@ export const fr: Content = {
 
   projects: {
     eyebrow: 'Applis',
-    title: 'Deux applis sorties, d’autres en route.',
+    title: 'Trois applis sorties, d’autres en route.',
     copy: 'Chaque appli Helix suit les mêmes règles : gratuite, native, hors ligne, sans compte.',
     more: { label: 'Voir toutes les applis', href: pages.apps },
   },
