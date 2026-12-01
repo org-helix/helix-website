@@ -237,14 +237,37 @@ export const fr: Content = {
     {
       slug: 'codix',
       name: 'codix',
-      status: 'in-development',
+      status: 'available',
       category: 'Éditeur de code',
+      version: '0.1.0',
       tagline: 'Un éditeur de code simple et rapide, qui ne vous gêne pas.',
-      text: 'Ouvrez un dossier, parcourez ses fichiers, modifiez-les avec la coloration syntaxique et lancez un terminal dedans. Une seule appli native, sans compte, sans télémétrie et sans accès réseau.',
+      text: 'Ouvrez un dossier, parcourez ses fichiers, modifiez-les et cherchez-y avec la coloration syntaxique, et lancez un terminal dedans. Une seule appli native, sans compte, sans télémétrie et sans accès réseau.',
       platforms: ['Windows', 'macOS', 'Linux'],
-      statusNote:
-        'codix n’est pas encore sorti : il n’y a rien à télécharger pour l’instant. Son code source est public : vous pouvez le compiler, le suivre ou signaler un problème.',
-      follow: { label: 'Lire le code source', href: links.codix },
+      downloadsLabel: 'Télécharger, un fichier par système',
+      downloads: [
+        {
+          system: 'Windows',
+          kind: 'Installateur',
+          detail: 'Windows 10 et 11',
+          href: `${links.codixFiles}/codix-windows-setup.exe`,
+        },
+        {
+          system: 'macOS',
+          kind: 'Image disque',
+          detail: 'macOS 11 ou plus récent, Apple Silicon et Intel',
+          href: `${links.codixFiles}/codix-macos.dmg`,
+        },
+        {
+          system: 'Linux',
+          kind: 'AppImage',
+          detail: 'La plupart des distributions x86-64',
+          href: `${links.codixFiles}/codix-linux.AppImage`,
+        },
+      ],
+      installNote:
+        'Pas encore signé, donc Windows et macOS demandent une confirmation la première fois.',
+      installHelp: { label: 'Comment l’installer', href: links.codixInstallHelp },
+      source: { label: 'Lire le code source', href: links.codix },
       screens: {
         device: 'desktop',
         alts: [
@@ -263,8 +286,8 @@ export const fr: Content = {
           text: 'Plusieurs terminaux dans le panneau du bas, lancés dans le dossier ouvert, avec les couleurs, les programmes plein écran et l’historique.',
         },
         {
-          title: 'Chaque commande par son nom',
-          text: 'Une palette de commandes retrouve chaque commande et chaque réglage, et chaque raccourci clavier se modifie.',
+          title: 'Chercher partout',
+          text: 'Rechercher et remplacer dans le fichier, aller à une ligne, ou chercher dans tout le dossier et sauter au résultat.',
         },
         {
           title: 'Extensions',
@@ -276,7 +299,7 @@ export const fr: Content = {
 
   projects: {
     eyebrow: 'Applis',
-    title: 'Trois applis sorties, d’autres en route.',
+    title: 'Quatre applis sorties, d’autres en route.',
     copy: 'Chaque appli Helix suit les mêmes règles : gratuite, native, hors ligne, sans compte.',
     more: { label: 'Voir toutes les applis', href: pages.apps },
   },

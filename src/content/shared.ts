@@ -16,6 +16,8 @@ export const links = {
   contributing: 'https://github.com/org-helix/.github/issues',
   netlix: 'https://github.com/org-helix/netlix',
   codix: 'https://github.com/org-helix/codix',
+  codixFiles: 'https://github.com/org-helix/codix/releases/latest/download',
+  codixInstallHelp: 'https://github.com/org-helix/codix#download',
   hertx: 'https://github.com/org-helix/hertx',
   // Release files have no version in their name, so this always serves the newest.
   netlixFiles: 'https://github.com/org-helix/netlix/releases/latest/download',
