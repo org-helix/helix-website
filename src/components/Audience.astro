@@ -1,9 +1,11 @@
 ---
 /* Dusk numbered list (.ds-row): index · title + description · aside, separated by hairlines. */
-import { audience } from '../content/site';
+import { getContent } from '../content/site';
+import { localeOf } from '../lib/i18n';
 import SectionIntro from './SectionIntro.astro';
 
 const index = (i: number) => String(i + 1).padStart(2, '0');
+const { audience } = getContent(localeOf(Astro.url.pathname));
 ---
 
 <section class="ds-section" id="audience">

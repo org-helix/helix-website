@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://openhelix.dev/sitemap-index.xml

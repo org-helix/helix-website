@@ -5,8 +5,8 @@
  */
 import { Image } from 'astro:assets';
 import { mediaFor } from '../content/media';
-import { pages, statusLabels, type App } from '../content/site';
-import { withBase } from '../lib/url';
+import { getContent, pages, type App } from '../content/site';
+import { localeHref, localeOf } from '../lib/i18n';
 
 interface Props {
   app: App;
@@ -15,13 +15,15 @@ interface Props {
 }
 
 const { app, headingLevel = 2 } = Astro.props;
+const locale = localeOf(Astro.url.pathname);
+const { statusLabels, ui } = getContent(locale);
 const Heading = `h${headingLevel}` as const;
 const { icon } = mediaFor(app.slug);
 const meta =
-  app.status === 'available' ? [`Version ${app.version}`, ...app.platforms] : app.platforms;
+  app.status === 'available' ? [`${ui.version} ${app.version}`, ...app.platforms] : app.platforms;
 ---
 
-<a class="card" href={withBase(pages.app(app.slug))}>
+<a class="card" href={localeHref(locale, pages.app(app.slug))}>
   <span class="top">
     <Image class="icon" src={icon} alt="" width={48} height={48} densities={[1, 2]} />
     <span class:list={['status', `status--${app.status}`]}>

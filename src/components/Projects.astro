@@ -1,10 +1,13 @@
 ---
 /* Home-page preview of the app gallery, with a way to the full gallery page. */
-import { projects } from '../content/site';
-import { withBase } from '../lib/url';
+import { getContent } from '../content/site';
+import { localeHref, localeOf } from '../lib/i18n';
 import AppGrid from './AppGrid.astro';
 import Button from './Button.astro';
 import SectionIntro from './SectionIntro.astro';
+
+const locale = localeOf(Astro.url.pathname);
+const { projects } = getContent(locale);
 ---
 
 <section class="ds-section" id="apps">
@@ -12,7 +15,7 @@ import SectionIntro from './SectionIntro.astro';
     <SectionIntro eyebrow={projects.eyebrow} title={projects.title} copy={projects.copy} />
     <AppGrid headingLevel={3} />
     <div class="more">
-      <Button href={withBase(projects.more.href)} variant="secondary" size="l">
+      <Button href={localeHref(locale, projects.more.href)} variant="secondary" size="l">
         {projects.more.label}
       </Button>
     </div>

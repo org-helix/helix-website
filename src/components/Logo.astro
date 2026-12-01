@@ -1,10 +1,13 @@
 ---
 /* Dusk: extrapolé — Helix mark: two pixel-aligned strands crossing (28×20, same box as the Dusk mark). */
-import { site } from '../content/site';
-import { withBase } from '../lib/url';
+import { getContent } from '../content/site';
+import { localeHref, localeOf } from '../lib/i18n';
+
+const locale = localeOf(Astro.url.pathname);
+const { site, ui } = getContent(locale);
 ---
 
-<a class="logo" href={withBase('')} aria-label={`${site.name} — home`}>
+<a class="logo" href={localeHref(locale, '')} aria-label={`${site.name} — ${ui.home}`}>
   <svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true">
     <path class="strand-b" d="M0 14h8v4H0zm8-4h4v4H8zm8-4h4v4h-4zm4-4h8v4h-8z"></path>
     <path class="strand-a" d="M0 2h8v4H0zm8 4h4v4H8zm4 2h4v4h-4zm4 2h4v4h-4zm4 4h8v4h-8z"></path>

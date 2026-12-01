@@ -1,0 +1,23 @@
+---
+/* The home page, in the page's language (routes: index.astro, fr/index.astro). */
+import Audience from '../Audience.astro';
+import Community from '../Community.astro';
+import Focus from '../Focus.astro';
+import Hero from '../Hero.astro';
+import Principles from '../Principles.astro';
+import Projects from '../Projects.astro';
+import Base from '../../layouts/Base.astro';
+import { localeOf } from '../../lib/i18n';
+import { ogImage } from '../../lib/meta';
+
+const locale = localeOf(Astro.url.pathname);
+---
+
+<Base image={ogImage(locale)}>
+  <Hero />
+  <Focus />
+  <Projects />
+  <Principles />
+  <Audience />
+  <Community />
+</Base>

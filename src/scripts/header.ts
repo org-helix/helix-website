@@ -12,7 +12,9 @@ export function initHeader(header: HTMLElement): void {
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   const setOpen = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    // The labels come from the page, in its language (data-open-label, data-close-label).
+    const label = open ? toggle.dataset['closeLabel'] : toggle.dataset['openLabel'];
+    if (label) toggle.setAttribute('aria-label', label);
     menu.hidden = !open;
     header.classList.toggle('is-open', open);
   };

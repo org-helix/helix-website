@@ -1,0 +1,10 @@
+---
+import type { GetStaticPaths } from 'astro';
+import AppPage from '../../../components/pages/AppPage.astro';
+import { getContent } from '../../../content/site';
+
+export const getStaticPaths = (() =>
+  getContent('fr').apps.map((app) => ({ params: { slug: app.slug } }))) satisfies GetStaticPaths;
+---
+
+<AppPage slug={Astro.params.slug} />

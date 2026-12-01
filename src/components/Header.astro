@@ -1,24 +1,38 @@
 ---
 import { Menu, X } from '@lucide/astro';
-import { links, nav, pages } from '../content/site';
-import { withBase } from '../lib/url';
+import { getContent, links, pages } from '../content/site';
+import { localeHref, localeOf, otherLocale, translatePath } from '../lib/i18n';
 import Button from './Button.astro';
 import Logo from './Logo.astro';
 
-// Nav entries are base-relative: '#focus' becomes /#focus, so they work from every page.
-const inApps = Astro.url.pathname.startsWith(withBase(pages.apps));
+const locale = localeOf(Astro.url.pathname);
+const { nav, ui } = getContent(locale);
+
+// Nav entries are relative to the locale's home: '#focus' becomes /fr/#focus on a French
+// page, so section links work from every page.
+const inApps = Astro.url.pathname.startsWith(localeHref(locale, pages.apps));
 const items = nav.map((item) => ({
   ...item,
-  url: withBase(item.href),
+  url: localeHref(locale, item.href),
   current: item.href === pages.apps && inApps ? ('page' as const) : undefined,
 }));
+
+// The same page in the other language. Not on the 404, which is the same page for both.
+const other = otherLocale(locale);
+const translation =
+  Astro.props.translatable === false ? undefined : translatePath(Astro.url.pathname, other);
+
+interface Props {
+  /** False on pages that exist in one language only. */
+  translatable?: boolean;
+}
 ---
 
 <header class="header" data-header>
   <div class="ds-container inner">
     <Logo />
 
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label={ui.mainNav}>
       {items.map((item) => (
         <a href={item.url} aria-current={item.current}>
           {item.label}
@@ -27,13 +41,27 @@ const items = nav.map((item) => ({
     </nav>
 
     <div class="end">
+      {translation && (
+        <a
+          class="language"
+          href={translation}
+          hreflang={other}
+          lang={other}
+          aria-label={`${ui.otherLanguage.short} — ${ui.otherLanguage.label}`}
+          data-language
+        >
+          {ui.otherLanguage.short}
+        </a>
+      )}
       <Button href={links.organisation} variant="neutral" size="s">
         GitHub
       </Button>
       <button
         class="menu-toggle"
         type="button"
-        aria-label="Open menu"
+        aria-label={ui.openMenu}
+        data-open-label={ui.openMenu}
+        data-close-label={ui.closeMenu}
         aria-expanded="false"
         aria-controls="mobile-menu"
         data-menu-toggle
@@ -44,7 +72,7 @@ const items = nav.map((item) => ({
     </div>
   </div>
 
-  <nav class="menu" id="mobile-menu" aria-label="Mobile" data-menu hidden>
+  <nav class="menu" id="mobile-menu" aria-label={ui.mobileNav} data-menu hidden>
     <ul class="ds-container">
       {items.map((item) => (
         <li>
@@ -115,6 +143,32 @@ const items = nav.map((item) => ({
     display: flex;
     align-items: center;
     gap: var(--space-4);
+  }
+
+  /* Language switch: a quiet two-letter link, the size of the small neutral button. */
+  .language {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--size-control-m);
+    height: var(--size-control-m);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+    transition:
+      background-color var(--motion-duration-fast) var(--motion-easing-standard),
+      color var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .language:hover {
+    background: var(--fill-neutral);
+    color: var(--text-heading);
+  }
+
+  .language:focus-visible {
+    border-radius: var(--radius-md);
   }
 
   .menu-toggle {

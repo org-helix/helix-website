@@ -1,5 +1,7 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
+import { getContent } from '../content/site';
+import { localeOf } from '../lib/i18n';
 
 interface Props {
   href: string;
@@ -11,6 +13,7 @@ interface Props {
 const { href, variant = 'primary', size = 'l', class: className } = Astro.props;
 const external = /^https?:\/\//.test(href);
 const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const { ui } = getContent(localeOf(Astro.url.pathname));
 ---
 
 <a
@@ -22,7 +25,7 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' 
   {external && (
     <>
       <ArrowUpRight size={14} stroke-width={2} aria-hidden="true" />
-      <span class="ds-sr-only">(opens in a new tab)</span>
+      <span class="ds-sr-only">{ui.newTab}</span>
     </>
   )}
 </a>

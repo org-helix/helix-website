@@ -1,9 +1,11 @@
 ---
 /* Dusk hero A: eyebrow → H1 on two lines (second in accent) → lead → 2 CTA → meta, illustration on the side. */
-import { hero } from '../content/site';
-import { withBase } from '../lib/url';
+import { getContent } from '../content/site';
+import { localeHref, localeOf } from '../lib/i18n';
 import Button from './Button.astro';
 
+const locale = localeOf(Astro.url.pathname);
+const { hero } = getContent(locale);
 const separated = (items: readonly string[]) =>
   items.flatMap((item, i) => (i === 0 ? [item] : [null, item]));
 ---
@@ -31,7 +33,7 @@ const separated = (items: readonly string[]) =>
         {hero.lead}
       </p>
       <div class="ds-btn-row ds-rise" style="--delay: 240ms">
-        <Button href={withBase(hero.primary.href)} variant="primary" size="xl">
+        <Button href={localeHref(locale, hero.primary.href)} variant="primary" size="xl">
           {hero.primary.label}
         </Button>
         <Button href={hero.secondary.href} variant="secondary" size="xl">

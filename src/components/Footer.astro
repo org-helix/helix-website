@@ -1,7 +1,10 @@
 ---
 /* Dusk footer: hairline, logo + statement, three columns in full sentences, bottom bar. */
-import { footer, links } from '../content/site';
+import { getContent, links } from '../content/site';
+import { localeOf } from '../lib/i18n';
 import Logo from './Logo.astro';
+
+const { footer } = getContent(localeOf(Astro.url.pathname));
 ---
 
 <footer class="footer">

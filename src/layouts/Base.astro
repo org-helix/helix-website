@@ -4,19 +4,48 @@ import '@fontsource-variable/geist';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { site } from '../content/site';
+import { defaultLocale, getContent, locales } from '../content/site';
+import { localeOf, translatePath } from '../lib/i18n';
+import { ogImage } from '../lib/meta';
 import { withBase } from '../lib/url';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Base-relative path of the share image; the site's default one when left out. */
+  image?: string;
+  /** Alternative text of the share image. */
+  imageAlt?: string;
+  /** False for pages search engines should skip (the 404). */
+  index?: boolean;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const locale = localeOf(Astro.url.pathname);
+const { site, ui } = getContent(locale);
+
+const {
+  title = site.title,
+  description = site.description,
+  image = ogImage(),
+  imageAlt = site.title,
+  index = true,
+} = Astro.props;
+
+// Absolute URLs, as social networks and search engines need them.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(withBase(image), Astro.site).href;
+// The same page in every language, for search engines (none on the 404).
+const alternates = index
+  ? locales.map((l) => ({
+      lang: l,
+      href: new URL(translatePath(Astro.url.pathname, l), Astro.site).href,
+    }))
+  : [];
+const xDefault = alternates.find((a) => a.lang === defaultLocale)?.href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,13 +55,27 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content={ui.ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.lang} href={a.href} />
+    ))}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+    {index ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <link rel="sitemap" href={withBase('sitemap-index.xml')} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
   </head>
   <body>
     <a class="skip ds-btn ds-btn--primary ds-btn--s" href="#main">
-      Skip to content
+      {ui.skip}
     </a>
-    <Header />
+    <Header translatable={index} />
     <main id="main">
       <slot />
     </main>

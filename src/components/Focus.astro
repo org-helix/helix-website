@@ -1,8 +1,10 @@
 ---
 /* Dusk feature grid: icon 20 + heading 18/500, then copy 15 px — no card around. */
-import { focus } from '../content/site';
+import { getContent } from '../content/site';
+import { localeOf } from '../lib/i18n';
 import Icon from './Icon.astro';
 import SectionIntro from './SectionIntro.astro';
+const { focus } = getContent(localeOf(Astro.url.pathname));
 ---
 
 <section class="ds-section" id="focus">

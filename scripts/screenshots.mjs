@@ -26,6 +26,7 @@ const shots = [
   { file: 'apps.png', device: desktop, path: 'apps/' },
   { file: 'app-netlix.png', device: desktop, path: 'apps/netlix/' },
   { file: 'app-survix.png', device: desktop, path: 'apps/survix/' },
+  { file: 'desktop-fr.png', device: desktop, path: 'fr/' },
 ];
 
 if (!existsSync(new URL('../dist/index.html', import.meta.url))) {
@@ -43,8 +44,10 @@ try {
     const page = await browser.newPage({ ...shot.device, reducedMotion: 'reduce' });
     await page.goto(url + (shot.path ?? ''), { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    // Only the home page has the pixel-art illustration.
-    if (!shot.path) await page.locator('canvas[data-sunset].is-ready').waitFor();
+    // Only the home pages have the pixel-art illustration.
+    if (!shot.path || /^[a-z]{2}\/$/.test(shot.path)) {
+      await page.locator('canvas[data-sunset].is-ready').waitFor();
+    }
     if (shot.scrollTo) {
       // Line the element up 24 px under the header, so no text is left half-hidden behind it.
       await page.locator(shot.scrollTo).evaluate((el) => {

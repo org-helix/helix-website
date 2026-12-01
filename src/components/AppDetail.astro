@@ -7,17 +7,19 @@
 import { ArrowUpRight, Download } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import { mediaFor } from '../content/media';
-import { statusLabels, type App } from '../content/site';
+import { getContent, type App } from '../content/site';
+import { localeOf } from '../lib/i18n';
 
 interface Props {
   app: App;
 }
 
 const { app } = Astro.props;
+const { statusLabels, ui } = getContent(localeOf(Astro.url.pathname));
 const { icon, shots } = mediaFor(app.slug);
 const phone = app.screens.device === 'phone';
 const meta =
-  app.status === 'available' ? [`Version ${app.version}`, ...app.platforms] : app.platforms;
+  app.status === 'available' ? [`${ui.version} ${app.version}`, ...app.platforms] : app.platforms;
 ---
 
 <article class="project" aria-labelledby="app-name">
@@ -66,14 +68,14 @@ const meta =
               rel="noopener noreferrer"
             >
               {app.installHelp.label}
-              <span class="ds-sr-only"> (opens in a new tab)</span>
+              <span class="ds-sr-only"> {ui.newTab}</span>
             </a>
           </p>
         </div>
         <a class="ds-link source" href={app.source.href} target="_blank" rel="noopener noreferrer">
           {app.source.label}
           <ArrowUpRight size={14} stroke-width={2} aria-hidden="true" />
-          <span class="ds-sr-only">(opens in a new tab)</span>
+          <span class="ds-sr-only">{ui.newTab}</span>
         </a>
       </>
     ) : (
@@ -82,7 +84,7 @@ const meta =
         <a class="ds-link source" href={app.follow.href} target="_blank" rel="noopener noreferrer">
           {app.follow.label}
           <ArrowUpRight size={14} stroke-width={2} aria-hidden="true" />
-          <span class="ds-sr-only">(opens in a new tab)</span>
+          <span class="ds-sr-only">{ui.newTab}</span>
         </a>
       </div>
     )}
@@ -110,7 +112,7 @@ const meta =
 
   <section class="features" aria-labelledby="features-title">
     <h2 class="ds-sr-only" id="features-title">
-      Features
+      {ui.features}
     </h2>
     <ul>
       {app.features.map((feature) => (
