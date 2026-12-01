@@ -5,9 +5,11 @@
  */
 import type { ImageMetadata } from 'astro';
 import codixIcon from '../assets/apps/codix.png';
+import hertxIcon from '../assets/apps/hertx.png';
 import netlixIcon from '../assets/apps/netlix.png';
 import survixIcon from '../assets/apps/survix.png';
 import codixShot from '../assets/codix.png';
+import hertxShot from '../assets/hertx.png';
 import netlixShot from '../assets/netlix.png';
 import survixEditor from '../assets/survix-editor.png';
 import survixPreview from '../assets/survix-preview.png';
@@ -15,6 +17,7 @@ import survixPreview from '../assets/survix-preview.png';
 export const appMedia: Record<string, { icon: ImageMetadata; shots: readonly ImageMetadata[] }> = {
   netlix: { icon: netlixIcon, shots: [netlixShot] },
   survix: { icon: survixIcon, shots: [survixEditor, survixPreview] },
+  hertx: { icon: hertxIcon, shots: [hertxShot] },
   codix: { icon: codixIcon, shots: [codixShot] },
 };
 

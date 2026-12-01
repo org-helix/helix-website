@@ -16,9 +16,12 @@ export const links = {
   contributing: 'https://github.com/org-helix/.github/issues',
   netlix: 'https://github.com/org-helix/netlix',
   codix: 'https://github.com/org-helix/codix',
+  hertx: 'https://github.com/org-helix/hertx',
   // Release files have no version in their name, so this always serves the newest.
   netlixFiles: 'https://github.com/org-helix/netlix/releases/latest/download',
   netlixInstallHelp: 'https://github.com/org-helix/netlix#download',
+  hertxFiles: 'https://github.com/org-helix/hertx/releases/latest/download',
+  hertxInstallHelp: 'https://github.com/org-helix/hertx#download',
   survix: 'https://github.com/org-helix/survix',
   // Same rule as netlix: the APK name has no version, so this always serves the newest.
   survixFiles: 'https://github.com/org-helix/survix/releases/latest/download',
