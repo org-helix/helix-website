@@ -25,6 +25,14 @@ export const links = {
   hertxFiles: 'https://github.com/org-helix/hertx/releases/latest/download',
   hertxInstallHelp: 'https://github.com/org-helix/hertx#download',
   survix: 'https://github.com/org-helix/survix',
+  almaex: 'https://github.com/org-helix/almaex',
+  almaexFiles: 'https://github.com/org-helix/almaex/releases/latest/download',
+  almaexInstallHelp: 'https://github.com/org-helix/almaex#install',
+  hshare: 'https://github.com/org-helix/hshare',
+  // Package names carry the version, so this points at the release page itself.
+  hshareFiles: 'https://github.com/org-helix/hshare/releases/latest',
+  hshareInstallHelp: 'https://github.com/org-helix/hshare#install',
+  merces: 'https://github.com/org-helix/merces',
   // Same rule as netlix: the APK name has no version, so this always serves the newest.
   survixFiles: 'https://github.com/org-helix/survix/releases/latest/download',
   survixInstallHelp: 'https://github.com/org-helix/survix#install',

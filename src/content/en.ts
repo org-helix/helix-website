@@ -297,6 +297,152 @@ const apps: readonly App[] = [
       },
     ],
   },
+  {
+    slug: 'almaex',
+    name: 'Almaex',
+    status: 'available',
+    category: 'Study suite',
+    version: '0.5.1',
+    tagline: 'Your notes and planning, on your own server.',
+    text: 'Notes, planning and study systems in one app. It syncs through a server you install yourself on a free Vercel account: no Helix account, no ads, no tracking.',
+    platforms: ['Android', 'Windows', 'macOS', 'Linux'],
+    downloadsLabel: 'Download, one file per system',
+    downloads: [
+      {
+        system: 'Android',
+        kind: 'APK',
+        detail: 'Android 7.0 or newer',
+        href: `${links.almaexFiles}/almaex-android.apk`,
+      },
+      {
+        system: 'Windows',
+        kind: 'Installer',
+        detail: 'Windows 10 and 11',
+        href: `${links.almaexFiles}/almaex-windows-setup.exe`,
+      },
+      {
+        system: 'macOS',
+        kind: 'Disk image',
+        detail: 'macOS 11 or later',
+        href: `${links.almaexFiles}/almaex-macos.dmg`,
+      },
+      {
+        system: 'Linux',
+        kind: 'AppImage',
+        detail: 'x86-64',
+        href: `${links.almaexFiles}/almaex-linux.AppImage`,
+      },
+    ],
+    installNote:
+      'Not published for iOS. The desktop downloads are not code-signed yet, so Windows and macOS ask for confirmation.',
+    installHelp: { label: 'How to install', href: links.almaexInstallHelp },
+    source: { label: 'Read the source', href: links.almaex },
+    screens: {
+      device: 'desktop',
+      alts: [
+        'Almaex on the desktop, in French: folders and notes on the left, a note about photosynthesis open on the right, and a Pomodoro timer above it.',
+      ],
+      caption: 'Almaex in French, in its dark theme. English and a light theme are available.',
+    },
+    features: [
+      {
+        title: 'Notes',
+        text: 'Folders, Markdown shortcuts, checklists and drawings, saved as you type.',
+      },
+      {
+        title: 'Planning',
+        text: 'An hour-by-hour day, tasks and goals, with your other calendars beside them.',
+      },
+      {
+        title: 'Study systems',
+        text: 'Pomodoro, active recall, Feynman and more, run step by step.',
+      },
+      {
+        title: 'Your own server',
+        text: 'Installed in one tap. Your data stays in your own database.',
+      },
+    ],
+  },
+  {
+    slug: 'hshare',
+    name: 'hShare',
+    status: 'available',
+    category: 'Screen sharing',
+    version: '6.0.0',
+    tagline: 'Share your screen across the room with a code.',
+    text: 'Share your screen or send a file to another computer on the same network. Each device shows a six-digit code: type it on the other one.',
+    platforms: ['Linux'],
+    downloadsLabel: 'Download for Linux',
+    downloads: [
+      {
+        system: 'Linux',
+        kind: 'DEB, RPM, Arch (x86-64)',
+        detail: 'x86-64',
+        href: `${links.hshareFiles}`,
+      },
+    ],
+    installNote: 'Traffic is not encrypted: use hShare on a network you trust.',
+    installHelp: { label: 'How to install', href: links.hshareInstallHelp },
+    source: { label: 'Read the source', href: links.hshare },
+    screens: {
+      device: 'desktop',
+      alts: [
+        'hShare in French: on the left the six-digit code of this device, on the right a field for the code of the other device and buttons to share a screen or send a file.',
+      ],
+      caption: 'hShare in French, in its dark theme.',
+    },
+    features: [
+      {
+        title: 'A six-digit code',
+        text: 'It finds the other device on the network, with no account and no server.',
+      },
+      {
+        title: 'Both directions',
+        text: 'Share your screen, or ask to see theirs: their user accepts first.',
+      },
+      { title: 'Send a file', text: 'It lands in the other computer’s Downloads folder.' },
+      {
+        title: 'Wayland and X11',
+        text: 'On Wayland, your desktop asks which screen or window to share.',
+      },
+    ],
+  },
+  {
+    slug: 'merces',
+    name: 'merces',
+    status: 'in-development',
+    category: 'AI trading agents',
+    tagline: 'Four AI agents, one trading plan a day, or none.',
+    text: 'A 3D dashboard where four agents research the markets, read the charts, decide and write a plan. Decision support, not financial advice: it never places an order.',
+    platforms: ['Windows', 'macOS', 'Linux'],
+    statusNote: 'In development: there is no download yet, it is built from source.',
+    follow: { label: 'Follow it on GitHub', href: links.merces },
+    screens: {
+      device: 'desktop',
+      alts: [
+        'Merces in French, in demo mode: the four pixel-art agents linked in a 3D network, their reports on the left and the tracked signals on the right.',
+      ],
+      caption: 'Merces in demo mode, in French. The figures are simulated.',
+    },
+    features: [
+      {
+        title: 'Four agents in a chain',
+        text: 'Research, chart analysis, decision and execution, with their reasoning shown.',
+      },
+      {
+        title: 'Tracked on paper',
+        text: 'Every plan is followed: triggered, take profit, stop loss or expired.',
+      },
+      {
+        title: 'Demo mode',
+        text: 'Simulated market and agents: no key, no account, no connection.',
+      },
+      {
+        title: 'Live data is opt-in',
+        text: 'Real analyses need a connection and your own API keys.',
+      },
+    ],
+  },
 ];
 
 /** The apps section of the home page: a preview of the gallery. */

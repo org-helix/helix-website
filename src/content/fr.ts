@@ -295,6 +295,158 @@ export const fr: Content = {
         },
       ],
     },
+    {
+      slug: 'almaex',
+      name: 'Almaex',
+      status: 'available',
+      category: 'Suite d’étude',
+      version: '0.5.1',
+      tagline: 'Vos notes et votre planning, sur votre propre serveur.',
+      text: 'Des notes, un planning et des systèmes d’étude dans une seule appli. Elle se synchronise avec un serveur que vous installez sur un compte Vercel gratuit : sans compte Helix, sans publicité, sans pistage.',
+      platforms: ['Android', 'Windows', 'macOS', 'Linux'],
+      downloadsLabel: 'Télécharger, un fichier par système',
+      downloads: [
+        {
+          system: 'Android',
+          kind: 'APK',
+          detail: 'Android 7.0 ou plus récent',
+          href: `${links.almaexFiles}/almaex-android.apk`,
+        },
+        {
+          system: 'Windows',
+          kind: 'Installeur',
+          detail: 'Windows 10 et 11',
+          href: `${links.almaexFiles}/almaex-windows-setup.exe`,
+        },
+        {
+          system: 'macOS',
+          kind: 'Image disque',
+          detail: 'macOS 11 ou plus récent',
+          href: `${links.almaexFiles}/almaex-macos.dmg`,
+        },
+        {
+          system: 'Linux',
+          kind: 'AppImage',
+          detail: 'x86-64',
+          href: `${links.almaexFiles}/almaex-linux.AppImage`,
+        },
+      ],
+      installNote:
+        'Pas encore publiée pour iOS. Les fichiers de bureau ne sont pas signés : Windows et macOS demandent confirmation.',
+      installHelp: { label: 'Comment l’installer', href: links.almaexInstallHelp },
+      source: { label: 'Lire le code source', href: links.almaex },
+      screens: {
+        device: 'desktop',
+        alts: [
+          'Almaex sur ordinateur, en français : dossiers et notes à gauche, une note sur la photosynthèse ouverte à droite et un minuteur Pomodoro au-dessus.',
+        ],
+        caption:
+          'Almaex en français, en thème sombre. L’anglais et un thème clair sont disponibles.',
+      },
+      features: [
+        {
+          title: 'Notes',
+          text: 'Dossiers, raccourcis Markdown, cases à cocher et dessins, enregistrés pendant la saisie.',
+        },
+        {
+          title: 'Planning',
+          text: 'La journée heure par heure, des tâches et des objectifs, avec vos autres agendas à côté.',
+        },
+        {
+          title: 'Systèmes d’étude',
+          text: 'Pomodoro, rappel actif, Feynman et d’autres, déroulés étape par étape.',
+        },
+        {
+          title: 'Votre serveur',
+          text: 'Installé en un geste. Vos données restent dans votre propre base.',
+        },
+      ],
+    },
+    {
+      slug: 'hshare',
+      name: 'hShare',
+      status: 'available',
+      category: 'Partage d’écran',
+      version: '6.0.0',
+      tagline: 'Partagez votre écran dans la salle avec un code.',
+      text: 'Partagez votre écran ou envoyez un fichier à un autre ordinateur du même réseau. Chaque appareil affiche un code à six chiffres : saisissez-le sur l’autre.',
+      platforms: ['Linux'],
+      downloadsLabel: 'Télécharger pour Linux',
+      downloads: [
+        {
+          system: 'Linux',
+          kind: 'Paquets DEB, RPM, Arch (x86-64)',
+          detail: 'x86-64',
+          href: `${links.hshareFiles}`,
+        },
+      ],
+      installNote:
+        'Les échanges ne sont pas chiffrés : utilisez hShare sur un réseau de confiance.',
+      installHelp: { label: 'Comment l’installer', href: links.hshareInstallHelp },
+      source: { label: 'Lire le code source', href: links.hshare },
+      screens: {
+        device: 'desktop',
+        alts: [
+          'hShare en français : à gauche le code à six chiffres de cet appareil, à droite un champ pour le code de l’autre et des boutons pour partager un écran ou envoyer un fichier.',
+        ],
+        caption: 'hShare en français, en thème sombre.',
+      },
+      features: [
+        {
+          title: 'Un code à six chiffres',
+          text: 'Il trouve l’autre appareil sur le réseau, sans compte ni serveur.',
+        },
+        {
+          title: 'Dans les deux sens',
+          text: 'Partagez votre écran, ou demandez à voir le sien : son utilisateur accepte d’abord.',
+        },
+        {
+          title: 'Envoyer un fichier',
+          text: 'Il arrive dans le dossier Téléchargements de l’autre ordinateur.',
+        },
+        {
+          title: 'Wayland et X11',
+          text: 'Sous Wayland, votre bureau demande quel écran ou quelle fenêtre partager.',
+        },
+      ],
+    },
+    {
+      slug: 'merces',
+      name: 'merces',
+      status: 'in-development',
+      category: 'Agents de trading IA',
+      tagline: 'Quatre agents IA, un plan de trading par jour, ou aucun.',
+      text: 'Un tableau de bord 3D où quatre agents étudient les marchés, lisent les graphiques, décident et rédigent un plan. Une aide à la décision, pas un conseil financier : aucun ordre n’est passé.',
+      platforms: ['Windows', 'macOS', 'Linux'],
+      statusNote:
+        'En développement : pas encore de téléchargement, il se compile depuis les sources.',
+      follow: { label: 'Le suivre sur GitHub', href: links.merces },
+      screens: {
+        device: 'desktop',
+        alts: [
+          'Merces en français, en mode démo : les quatre agents en pixel art reliés en réseau 3D, leurs rapports à gauche et les signaux suivis à droite.',
+        ],
+        caption: 'Merces en mode démo, en français. Les chiffres sont simulés.',
+      },
+      features: [
+        {
+          title: 'Quatre agents à la chaîne',
+          text: 'Recherche, analyse du cours, décision et exécution, avec leur raisonnement affiché.',
+        },
+        {
+          title: 'Suivi sur papier',
+          text: 'Chaque plan est suivi : déclenché, objectif atteint, stop touché ou expiré.',
+        },
+        {
+          title: 'Mode démo',
+          text: 'Marché et agents simulés : sans clé, sans compte, sans connexion.',
+        },
+        {
+          title: 'Données réelles en option',
+          text: 'Les vraies analyses demandent une connexion et vos propres clés d’API.',
+        },
+      ],
+    },
   ],
 
   projects: {
