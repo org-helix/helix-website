@@ -376,7 +376,7 @@ const apps: readonly App[] = [
     downloads: [
       {
         system: 'Linux',
-        kind: 'DEB, RPM, Arch (x86-64)',
+        kind: 'DEB, RPM, Arch',
         detail: 'x86-64',
         href: `${links.hshareFiles}`,
       },

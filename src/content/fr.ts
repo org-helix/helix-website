@@ -375,7 +375,7 @@ export const fr: Content = {
       downloads: [
         {
           system: 'Linux',
-          kind: 'Paquets DEB, RPM, Arch (x86-64)',
+          kind: 'Paquets DEB, RPM, Arch',
           detail: 'x86-64',
           href: `${links.hshareFiles}`,
         },
