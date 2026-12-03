@@ -125,7 +125,7 @@ export const fr: Content = {
     },
     {
       slug: 'survix',
-      name: 'Survix',
+      name: 'survix',
       status: 'available',
       category: 'Éditeur de questionnaires',
       version: '0.2.0',
@@ -148,11 +148,11 @@ export const fr: Content = {
       screens: {
         device: 'phone',
         alts: [
-          'L’éditeur de Survix sur un téléphone : le questionnaire « Your feedback after the visit », avec ses sections et ses questions en cartes, chacune avec son type (Date, Choix, Nombre, Note), et un bouton « Ajouter un bloc ».',
-          'Le même questionnaire dans l’aperçu de Survix, tel que le voit un répondant : un champ date, une question à choix multiples avec quatre options et un champ nombre en minutes.',
+          'L’éditeur de survix sur un téléphone : le questionnaire « Your feedback after the visit », avec ses sections et ses questions en cartes, chacune avec son type (Date, Choix, Nombre, Note), et un bouton « Ajouter un bloc ».',
+          'Le même questionnaire dans l’aperçu de survix, tel que le voit un répondant : un champ date, une question à choix multiples avec quatre options et un champ nombre en minutes.',
         ],
         caption:
-          'Survix en anglais sur un téléphone : l’éditeur, et l’aperçu du même questionnaire. Il existe aussi en français, en clair ou en sombre.',
+          'survix en anglais sur un téléphone : l’éditeur, et l’aperçu du même questionnaire. Il existe aussi en français, en clair ou en sombre.',
       },
       features: [
         {
@@ -297,7 +297,7 @@ export const fr: Content = {
     },
     {
       slug: 'almaex',
-      name: 'Almaex',
+      name: 'almaex',
       status: 'available',
       category: 'Suite d’étude',
       version: '0.5.1',
@@ -338,10 +338,10 @@ export const fr: Content = {
       screens: {
         device: 'desktop',
         alts: [
-          'Almaex sur ordinateur, en français : dossiers et notes à gauche, une note sur la photosynthèse ouverte à droite et un minuteur Pomodoro au-dessus.',
+          'almaex sur ordinateur, en français : dossiers et notes à gauche, une note sur la photosynthèse ouverte à droite et un minuteur Pomodoro au-dessus.',
         ],
         caption:
-          'Almaex en français, en thème sombre. L’anglais et un thème clair sont disponibles.',
+          'almaex en français, en thème sombre. L’anglais et un thème clair sont disponibles.',
       },
       features: [
         {
@@ -364,7 +364,7 @@ export const fr: Content = {
     },
     {
       slug: 'hshare',
-      name: 'hShare',
+      name: 'hshare',
       status: 'available',
       category: 'Partage d’écran',
       version: '6.0.0',
@@ -381,15 +381,15 @@ export const fr: Content = {
         },
       ],
       installNote:
-        'Les échanges ne sont pas chiffrés : utilisez hShare sur un réseau de confiance.',
+        'Les échanges ne sont pas chiffrés : utilisez hshare sur un réseau de confiance.',
       installHelp: { label: 'Comment l’installer', href: links.hshareInstallHelp },
       source: { label: 'Lire le code source', href: links.hshare },
       screens: {
         device: 'desktop',
         alts: [
-          'hShare en français : à gauche le code à six chiffres de cet appareil, à droite un champ pour le code de l’autre et des boutons pour partager un écran ou envoyer un fichier.',
+          'hshare en français : à gauche le code à six chiffres de cet appareil, à droite un champ pour le code de l’autre et des boutons pour partager un écran ou envoyer un fichier.',
         ],
-        caption: 'hShare en français, en thème sombre.',
+        caption: 'hshare en français, en thème sombre.',
       },
       features: [
         {
@@ -424,9 +424,9 @@ export const fr: Content = {
       screens: {
         device: 'desktop',
         alts: [
-          'Merces en français, en mode démo : les quatre agents en pixel art reliés en réseau 3D, leurs rapports à gauche et les signaux suivis à droite.',
+          'merces en français, en mode démo : les quatre agents en pixel art reliés en réseau 3D, leurs rapports à gauche et les signaux suivis à droite.',
         ],
-        caption: 'Merces en mode démo, en français. Les chiffres sont simulés.',
+        caption: 'merces en mode démo, en français. Les chiffres sont simulés.',
       },
       features: [
         {

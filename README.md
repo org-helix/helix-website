@@ -1,6 +1,6 @@
 # helix-website
 
-Website for [Helix](https://github.com/org-helix): free, native software that respects you, for every use, with no account with us, no tracking, and offline whenever the use allows. It presents [netlix](https://github.com/org-helix/netlix), [Survix](https://github.com/org-helix/survix), [hertx](https://github.com/org-helix/hertx), [codix](https://github.com/org-helix/codix), [Almaex](https://github.com/org-helix/almaex), [hShare](https://github.com/org-helix/hshare) and [merces](https://github.com/org-helix/merces) (in development) in a gallery, with a page for each and a download for those released.
+Website for [Helix](https://github.com/org-helix): free, native software that respects you, for every use, with no account with us, no tracking, and offline whenever the use allows. It presents [netlix](https://github.com/org-helix/netlix), [survix](https://github.com/org-helix/survix), [hertx](https://github.com/org-helix/hertx), [codix](https://github.com/org-helix/codix), [almaex](https://github.com/org-helix/almaex), [hshare](https://github.com/org-helix/hshare) and [merces](https://github.com/org-helix/merces) (in development) in a gallery, with a page for each and a download for those released.
 
 A static site built with [Astro](https://astro.build) and TypeScript. It ships HTML, CSS and two small scripts, with self-hosted fonts: no cookies, no analytics, no third-party requests.
 
@@ -23,7 +23,7 @@ A static site built with [Astro](https://astro.build) and TypeScript. It ships H
 
 ![The French home page: “Des outils libres pour tous les usages.”, with the EN link in the header](docs/screenshots/desktop-fr.png)
 
-![The Survix page: summary, the APK download and two phone screenshots side by side](docs/screenshots/app-survix.png)
+![The survix page: summary, the APK download and two phone screenshots side by side](docs/screenshots/app-survix.png)
 
 </details>
 

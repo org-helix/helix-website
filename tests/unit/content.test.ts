@@ -60,7 +60,7 @@ describe('translations', () => {
     const en = new Map(strings(content.en));
     // Product names, systems, file kinds, numbers and links read the same in both languages.
     const same =
-      /^(Helix|netlix|Survix|codix|Almaex|hShare|merces|Notes|Planning|x86-64|Open source|Mobile|Version|Organisation|Licences|Extensions|APK|AppImage|Windows|macOS|Linux|Android|0|EN|FR|.*\.(png|apk|exe|dmg|AppImage)|https?:.*|#.*|apps\/|[a-z-]+\/)$/;
+      /^(Helix|netlix|survix|codix|almaex|hshare|merces|Notes|Planning|x86-64|Open source|Mobile|Version|Organisation|Licences|Extensions|APK|AppImage|Windows|macOS|Linux|Android|0|EN|FR|.*\.(png|apk|exe|dmg|AppImage)|https?:.*|#.*|apps\/|[a-z-]+\/)$/;
     const untranslated = strings(content.fr).filter(
       ([path, text]) =>
         !/\.(href|slug|name|icon|status|device|platforms|version|system)(\[\d+\])?$|^site\.name$|^apps\[\d+\]\.downloads\[\d+\]\.(system|href)$/.test(
@@ -136,7 +136,7 @@ for (const locale of locales) {
         if (app.status !== 'available') continue;
         expect(app.downloads.map((d) => d.system)).toEqual([...app.platforms]);
         for (const d of app.downloads) {
-          // hShare's package names carry the version: it links to the release page.
+          // hshare's package names carry the version: it links to the release page.
           if (app.slug === 'hshare') {
             expect(d.href).toBe('https://github.com/org-helix/hshare/releases/latest');
             continue;
@@ -160,7 +160,7 @@ for (const locale of locales) {
   });
 }
 
-it('lists netlix and Survix as available, and offers the Survix APK', () => {
+it('lists netlix and survix as available, and offers the survix APK', () => {
   const { apps } = content.en;
   for (const slug of ['netlix', 'survix']) {
     expect(apps.find((app) => app.slug === slug)?.status).toBe('available');

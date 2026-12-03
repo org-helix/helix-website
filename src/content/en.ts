@@ -128,7 +128,7 @@ const apps: readonly App[] = [
   },
   {
     slug: 'survix',
-    name: 'Survix',
+    name: 'survix',
     status: 'available',
     category: 'Survey editor',
     // Update with each release (see github.com/org-helix/survix/releases).
@@ -151,11 +151,11 @@ const apps: readonly App[] = [
     screens: {
       device: 'phone',
       alts: [
-        'The Survix editor on a phone: the survey “Your feedback after the visit”, with sections and questions as cards, each showing its type (Date, Choice, Number, Rating), and an “Add a block” button.',
-        'The same survey in the Survix preview, as a respondent sees it: a date field, a multiple-choice question with four options, and a number field in minutes.',
+        'The survix editor on a phone: the survey “Your feedback after the visit”, with sections and questions as cards, each showing its type (Date, Choice, Number, Rating), and an “Add a block” button.',
+        'The same survey in the survix preview, as a respondent sees it: a date field, a multiple-choice question with four options, and a number field in minutes.',
       ],
       caption:
-        'Survix in English on a phone: the editor, and the preview of the same survey. It is also in French, in light or dark.',
+        'survix in English on a phone: the editor, and the preview of the same survey. It is also in French, in light or dark.',
     },
     features: [
       {
@@ -299,7 +299,7 @@ const apps: readonly App[] = [
   },
   {
     slug: 'almaex',
-    name: 'Almaex',
+    name: 'almaex',
     status: 'available',
     category: 'Study suite',
     version: '0.5.1',
@@ -340,9 +340,9 @@ const apps: readonly App[] = [
     screens: {
       device: 'desktop',
       alts: [
-        'Almaex on the desktop, in French: folders and notes on the left, a note about photosynthesis open on the right, and a Pomodoro timer above it.',
+        'almaex on the desktop, in French: folders and notes on the left, a note about photosynthesis open on the right, and a Pomodoro timer above it.',
       ],
-      caption: 'Almaex in French, in its dark theme. English and a light theme are available.',
+      caption: 'almaex in French, in its dark theme. English and a light theme are available.',
     },
     features: [
       {
@@ -365,7 +365,7 @@ const apps: readonly App[] = [
   },
   {
     slug: 'hshare',
-    name: 'hShare',
+    name: 'hshare',
     status: 'available',
     category: 'Screen sharing',
     version: '6.0.0',
@@ -381,15 +381,15 @@ const apps: readonly App[] = [
         href: `${links.hshareFiles}`,
       },
     ],
-    installNote: 'Traffic is not encrypted: use hShare on a network you trust.',
+    installNote: 'Traffic is not encrypted: use hshare on a network you trust.',
     installHelp: { label: 'How to install', href: links.hshareInstallHelp },
     source: { label: 'Read the source', href: links.hshare },
     screens: {
       device: 'desktop',
       alts: [
-        'hShare in French: on the left the six-digit code of this device, on the right a field for the code of the other device and buttons to share a screen or send a file.',
+        'hshare in French: on the left the six-digit code of this device, on the right a field for the code of the other device and buttons to share a screen or send a file.',
       ],
-      caption: 'hShare in French, in its dark theme.',
+      caption: 'hshare in French, in its dark theme.',
     },
     features: [
       {
@@ -420,9 +420,9 @@ const apps: readonly App[] = [
     screens: {
       device: 'desktop',
       alts: [
-        'Merces in French, in demo mode: the four pixel-art agents linked in a 3D network, their reports on the left and the tracked signals on the right.',
+        'merces in French, in demo mode: the four pixel-art agents linked in a 3D network, their reports on the left and the tracked signals on the right.',
       ],
-      caption: 'Merces in demo mode, in French. The figures are simulated.',
+      caption: 'merces in demo mode, in French. The figures are simulated.',
     },
     features: [
       {
