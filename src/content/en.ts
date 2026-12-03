@@ -7,9 +7,9 @@ import { links, pages, type App, type AppStatus, type IconName } from './shared'
 
 const site = {
   name: 'Helix',
-  title: 'Helix — free, open source software for developers',
+  title: 'Helix — free, native software for every use',
   description:
-    'Free, open source software for every use, developers first: native apps that are fast, light and work offline, with no account and no tracking.',
+    'Free, native software that respects you, for every use: open source, with no account with us and no tracking, offline whenever the use allows.',
 } as const;
 
 /** Base-relative: '#focus' is a section of the home page, 'apps/' is a page. */
@@ -24,18 +24,18 @@ const nav = [
 const hero = {
   eyebrow: ['Open source', 'Native', 'Offline'],
   titleLine: 'Open tools for',
-  titleAccent: 'people who code.',
-  lead: 'Helix makes free, open source software for every use, starting with developers and computer science. Native apps that are fast, light and work offline, with no account and no tracking.',
+  titleAccent: 'every use.',
+  lead: 'Helix makes free, native software that respects you, for every use. No account with us, no tracking, and offline whenever the use allows.',
   // Base-relative, like nav.
   primary: { label: 'Browse the apps', href: pages.apps },
   secondary: { label: 'Start contributing', href: links.contributing },
-  meta: ['Free', 'Open source', 'No account', 'No tracking'],
+  meta: ['Free', 'Open source', 'No Helix account', 'No tracking'],
 } as const;
 
 const focus = {
   eyebrow: 'What we build',
-  title: 'Developers first, every use next.',
-  copy: 'We start with the tools we use every day, and keep the same rules for everything we make.',
+  title: 'Every use, the same rules.',
+  copy: 'Tools for code, music, study and more, all held to the same rules.',
   items: [
     {
       icon: 'code',
@@ -50,7 +50,7 @@ const focus = {
     {
       icon: 'wifi-off',
       title: 'Native and offline',
-      text: 'Desktop apps for Windows, macOS and Linux that run on modest hardware and need no connection.',
+      text: 'Desktop apps for Windows, macOS and Linux that run on modest hardware, offline whenever the use allows.',
     },
   ],
 } as const satisfies { items: readonly { icon: IconName; title: string; text: string }[] } & Record<
@@ -132,9 +132,9 @@ const apps: readonly App[] = [
     status: 'available',
     category: 'Survey editor',
     // Update with each release (see github.com/org-helix/survix/releases).
-    version: '0.1.0',
+    version: '0.2.0',
     tagline: 'Surveys that stay on the phone.',
-    text: 'A survey editor for Android. Build a feedback form, an intake questionnaire or a consultation block by block, on a modest phone, then export it as JSON or Markdown when you need it.',
+    text: 'A survey editor for Android. Build a feedback form, an intake questionnaire or a consultation block by block, on a modest phone, collect responses on the phone, then export them as a spreadsheet when you need them.',
     platforms: ['Android'],
     downloadsLabel: 'Download for Android 7.0 or newer',
     downloads: [
@@ -302,15 +302,15 @@ const apps: readonly App[] = [
 /** The apps section of the home page: a preview of the gallery. */
 const projects = {
   eyebrow: 'Apps',
-  title: 'Four apps out, more on the way.',
-  copy: 'Every Helix app follows the same rules: free, native, works offline, no account.',
+  title: 'Apps out now, more on the way.',
+  copy: 'Every Helix app follows the same rules: free, native, no tracking, offline whenever the use allows.',
   more: { label: 'See all apps', href: pages.apps },
 } as const;
 
 const appsPage = {
   title: 'Apps — Helix',
   description:
-    'Every Helix app: free and open source software for Windows, macOS, Linux and Android, starting with developer tools.',
+    'Every Helix app: free and open source software for Windows, macOS, Linux and Android, for every use.',
   eyebrow: 'Apps',
   heading: 'Every Helix app.',
   lead: 'Free and open source, for the desktop and for Android. Pick one to see what it does and how to get it.',
@@ -335,7 +335,7 @@ const principles = {
 const audience = {
   eyebrow: 'Who it’s for',
   title: 'Made for people who work with computers.',
-  copy: 'Developers come first, because that is who we are. The rules stay the same for everyone else.',
+  copy: 'Whatever you use a computer for, the rules stay the same.',
   items: [
     {
       title: 'Developers',
@@ -349,7 +349,7 @@ const audience = {
     },
     {
       title: 'Everyone else',
-      text: 'Software for any use that respects the people who rely on it: no account, no ads, no tracking.',
+      text: 'Software for any use that respects the people who rely on it: no account with us, no ads, no tracking.',
       aside: 'Every use',
     },
   ],

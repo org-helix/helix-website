@@ -1,6 +1,6 @@
 # helix-website
 
-Website for [Helix](https://github.com/org-helix): free, open source software for every use, developers first. Native apps that work offline, with no account and no tracking. It presents every Helix app, [netlix](https://github.com/org-helix/netlix), [Survix](https://github.com/org-helix/survix) and codix, in a gallery, with a page for each and a download for those already released.
+Website for [Helix](https://github.com/org-helix): free, native software that respects you, for every use, with no account with us, no tracking, and offline whenever the use allows. It presents [netlix](https://github.com/org-helix/netlix), [Survix](https://github.com/org-helix/survix), [hertx](https://github.com/org-helix/hertx) and [codix](https://github.com/org-helix/codix) in a gallery, with a page and downloads for each.
 
 A static site built with [Astro](https://astro.build) and TypeScript. It ships HTML, CSS and two small scripts, with self-hosted fonts: no cookies, no analytics, no third-party requests.
 
@@ -21,7 +21,7 @@ A static site built with [Astro](https://astro.build) and TypeScript. It ships H
 
 ![The netlix page: summary, downloads for each system and a screenshot of the app](docs/screenshots/app-netlix.png)
 
-![The French home page: “Des outils libres pour ceux qui codent.”, with the EN link in the header](docs/screenshots/desktop-fr.png)
+![The French home page: “Des outils libres pour tous les usages.”, with the EN link in the header](docs/screenshots/desktop-fr.png)
 
 ![The Survix page: summary, the APK download and two phone screenshots side by side](docs/screenshots/app-survix.png)
 

@@ -10,9 +10,9 @@ import { links, pages } from './shared';
 export const fr: Content = {
   site: {
     name: 'Helix',
-    title: 'Helix — logiciels libres et open source pour développeurs',
+    title: 'Helix — logiciels libres, natifs et respectueux',
     description:
-      'Des logiciels libres pour tous les usages, développeurs d’abord : des applis natives, rapides, légères, qui marchent hors ligne, sans compte ni pistage.',
+      'Des logiciels libres, natifs et respectueux, pour tous les usages : sans compte chez nous ni pistage, hors ligne quand l’usage le permet.',
   },
 
   nav: [
@@ -26,17 +26,17 @@ export const fr: Content = {
   hero: {
     eyebrow: ['Open source', 'Natif', 'Hors ligne'],
     titleLine: 'Des outils libres',
-    titleAccent: 'pour ceux qui codent.',
-    lead: 'Helix fait des logiciels libres et open source pour tous les usages, en commençant par les développeurs et l’informatique. Des applis natives, rapides, légères, qui marchent hors ligne, sans compte ni pistage.',
+    titleAccent: 'pour tous les usages.',
+    lead: 'Helix fait des logiciels libres, natifs et respectueux, pour tous les usages. Sans compte chez nous, sans pistage, et hors ligne quand l’usage le permet.',
     primary: { label: 'Voir les applis', href: pages.apps },
     secondary: { label: 'Contribuer', href: links.contributing },
-    meta: ['Gratuit', 'Open source', 'Sans compte', 'Sans pistage'],
+    meta: ['Gratuit', 'Open source', 'Sans compte Helix', 'Sans pistage'],
   },
 
   focus: {
     eyebrow: 'Ce qu’on fait',
-    title: 'Les développeurs d’abord, tous les usages ensuite.',
-    copy: 'On commence par les outils qu’on utilise tous les jours, et on garde les mêmes règles pour tout ce qu’on fait.',
+    title: 'Tous les usages, les mêmes règles.',
+    copy: 'Des outils pour le code, la musique, les études et plus encore, tous soumis aux mêmes règles.',
     items: [
       {
         icon: 'code',
@@ -51,7 +51,7 @@ export const fr: Content = {
       {
         icon: 'wifi-off',
         title: 'Natif et hors ligne',
-        text: 'Des applis de bureau pour Windows, macOS et Linux qui tournent sur du matériel modeste et n’ont besoin d’aucune connexion.',
+        text: 'Des applis de bureau pour Windows, macOS et Linux qui tournent sur du matériel modeste, hors ligne quand l’usage le permet.',
       },
     ],
   },
@@ -128,9 +128,9 @@ export const fr: Content = {
       name: 'Survix',
       status: 'available',
       category: 'Éditeur de questionnaires',
-      version: '0.1.0',
+      version: '0.2.0',
       tagline: 'Des questionnaires qui restent sur le téléphone.',
-      text: 'Un éditeur de questionnaires pour Android. Construisez un formulaire de retour, un questionnaire d’accueil ou une consultation bloc par bloc, sur un téléphone modeste, puis exportez-le en JSON ou en Markdown quand vous en avez besoin.',
+      text: 'Un éditeur de questionnaires pour Android. Construisez un formulaire de retour, un questionnaire d’accueil ou une consultation bloc par bloc, sur un téléphone modeste, recueillez les réponses sur le téléphone, puis exportez-les en tableur quand vous en avez besoin.',
       platforms: ['Android'],
       downloadsLabel: 'Télécharger pour Android 7.0 ou plus récent',
       downloads: [
@@ -299,15 +299,15 @@ export const fr: Content = {
 
   projects: {
     eyebrow: 'Applis',
-    title: 'Quatre applis sorties, d’autres en route.',
-    copy: 'Chaque appli Helix suit les mêmes règles : gratuite, native, hors ligne, sans compte.',
+    title: 'Des applis déjà là, d’autres en route.',
+    copy: 'Chaque appli Helix suit les mêmes règles : gratuite, native, sans pistage, hors ligne quand l’usage le permet.',
     more: { label: 'Voir toutes les applis', href: pages.apps },
   },
 
   appsPage: {
     title: 'Applis — Helix',
     description:
-      'Toutes les applis Helix : des logiciels libres et open source pour Windows, macOS, Linux et Android, en commençant par les outils pour développeurs.',
+      'Toutes les applis Helix : des logiciels libres et open source pour Windows, macOS, Linux et Android, pour tous les usages.',
     eyebrow: 'Applis',
     heading: 'Toutes les applis Helix.',
     lead: 'Libres et open source, pour l’ordinateur et pour Android. Choisissez-en une pour voir ce qu’elle fait et comment l’obtenir.',
@@ -338,7 +338,7 @@ export const fr: Content = {
   audience: {
     eyebrow: 'Pour qui',
     title: 'Fait pour ceux qui travaillent avec un ordinateur.',
-    copy: 'Les développeurs d’abord, parce que c’est ce que nous sommes. Les règles restent les mêmes pour tous les autres.',
+    copy: 'Quel que soit votre usage de l’ordinateur, les règles restent les mêmes.',
     items: [
       {
         title: 'Développeurs',
@@ -352,7 +352,7 @@ export const fr: Content = {
       },
       {
         title: 'Tous les autres',
-        text: 'Des logiciels pour tous les usages, qui respectent ceux qui s’en servent : sans compte, sans publicité, sans pistage.',
+        text: 'Des logiciels pour tous les usages, qui respectent ceux qui s’en servent : sans compte chez nous, sans publicité, sans pistage.',
         aside: 'Tous les usages',
       },
     ],
