@@ -12,7 +12,7 @@ export const fr: Content = {
     name: 'Helix',
     title: 'Helix — logiciels libres, natifs et respectueux',
     description:
-      'Des logiciels libres, natifs et respectueux, pour tous les usages : sans compte chez nous ni pistage, hors ligne quand l’usage le permet.',
+      'Logiciels libres et natifs pour tous les usages : sans pistage, hors ligne si l’usage le permet, sans compte chez nous sauf le serveur almaex choisi.',
   },
 
   nav: [
@@ -27,10 +27,10 @@ export const fr: Content = {
     eyebrow: ['Open source', 'Natif', 'Hors ligne'],
     titleLine: 'Des outils libres',
     titleAccent: 'pour tous les usages.',
-    lead: 'Helix fait des logiciels libres, natifs et respectueux, pour tous les usages. Sans compte chez nous, sans pistage, et hors ligne quand l’usage le permet.',
+    lead: 'Helix fait des logiciels libres, natifs et respectueux, pour tous les usages. Sans compte chez nous, sans pistage, et hors ligne quand l’usage le permet. Une exception : le serveur partagé d’almaex, si vous choisissez de le rejoindre, demande un compte.',
     primary: { label: 'Voir les applis', href: pages.apps },
     secondary: { label: 'Contribuer', href: links.contributing },
-    meta: ['Gratuit', 'Open source', 'Sans compte Helix', 'Sans pistage'],
+    meta: ['Gratuit', 'Open source', 'Sans publicité', 'Sans pistage'],
   },
 
   focus: {
@@ -504,7 +504,7 @@ export const fr: Content = {
       },
       {
         title: 'Tous les autres',
-        text: 'Des logiciels pour tous les usages, qui respectent ceux qui s’en servent : sans compte chez nous, sans publicité, sans pistage.',
+        text: 'Des logiciels pour tous les usages, qui respectent ceux qui s’en servent : sans compte chez nous (sauf sur le serveur partagé d’almaex, si vous le choisissez), sans publicité, sans pistage.',
         aside: 'Tous les usages',
       },
     ],

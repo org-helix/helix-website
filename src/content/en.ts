@@ -9,7 +9,7 @@ const site = {
   name: 'Helix',
   title: 'Helix — free, native software for every use',
   description:
-    'Free, native software that respects you, for every use: open source, with no account with us and no tracking, offline whenever the use allows.',
+    'Free, native, open source software for every use: no tracking, offline when the use allows, no account with us unless you join the almaex server.',
 } as const;
 
 /** Base-relative: '#focus' is a section of the home page, 'apps/' is a page. */
@@ -25,11 +25,11 @@ const hero = {
   eyebrow: ['Open source', 'Native', 'Offline'],
   titleLine: 'Open tools for',
   titleAccent: 'every use.',
-  lead: 'Helix makes free, native software that respects you, for every use. No account with us, no tracking, and offline whenever the use allows.',
+  lead: 'Helix makes free, native software that respects you, for every use. No account with us, no tracking, and offline whenever the use allows. One exception: almaex’s shared server, if you choose to join it, needs an account.',
   // Base-relative, like nav.
   primary: { label: 'Browse the apps', href: pages.apps },
   secondary: { label: 'Start contributing', href: links.contributing },
-  meta: ['Free', 'Open source', 'No Helix account', 'No tracking'],
+  meta: ['Free', 'Open source', 'No ads', 'No tracking'],
 } as const;
 
 const focus = {
@@ -495,7 +495,7 @@ const audience = {
     },
     {
       title: 'Everyone else',
-      text: 'Software for any use that respects the people who rely on it: no account with us, no ads, no tracking.',
+      text: 'Software for any use that respects the people who rely on it: no account with us (except on almaex’s shared server, if you choose it), no ads, no tracking.',
       aside: 'Every use',
     },
   ],
