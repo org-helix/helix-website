@@ -300,9 +300,9 @@ export const fr: Content = {
       name: 'almaex',
       status: 'available',
       category: 'Suite d’étude',
-      version: '0.5.1',
-      tagline: 'Vos notes et votre planning, sur votre propre serveur.',
-      text: 'Des notes, un planning et des systèmes d’étude dans une seule appli. Elle se synchronise avec un serveur que vous installez sur un compte Vercel gratuit : sans compte Helix, sans publicité, sans pistage.',
+      version: '0.7.0',
+      tagline: 'Vos notes et votre planning, sur notre serveur ou le vôtre.',
+      text: 'Des notes, un planning et des systèmes d’étude dans une seule appli. Rejoignez le serveur almaex avec un code d’invitation, ou installez le vôtre sur un compte Vercel gratuit. Sans publicité, sans pistage.',
       platforms: ['Android', 'Windows', 'macOS', 'Linux'],
       downloadsLabel: 'Télécharger, un fichier par système',
       downloads: [
@@ -338,7 +338,7 @@ export const fr: Content = {
       screens: {
         device: 'desktop',
         alts: [
-          'almaex sur ordinateur, en français : dossiers et notes à gauche, une note sur la photosynthèse ouverte à droite et un minuteur Pomodoro au-dessus.',
+          'almaex sur ordinateur, en français : dossiers et notes à gauche, une note sur le cycle de Krebs ouverte à droite et un minuteur Pomodoro au-dessus.',
         ],
         caption:
           'almaex en français, en thème sombre. L’anglais et un thème clair sont disponibles.',
@@ -346,19 +346,19 @@ export const fr: Content = {
       features: [
         {
           title: 'Notes',
-          text: 'Dossiers, raccourcis Markdown, cases à cocher et dessins, enregistrés pendant la saisie.',
+          text: 'Dossiers, liens entre notes et graphe, cases à cocher, images et dessins, enregistrés pendant la saisie.',
         },
         {
           title: 'Planning',
-          text: 'La journée heure par heure, des tâches et des objectifs, avec vos autres agendas à côté.',
+          text: 'Jour, semaine et mois, des tâches et des objectifs, avec vos autres agendas à côté.',
         },
         {
           title: 'Systèmes d’étude',
           text: 'Pomodoro, rappel actif, Feynman et d’autres, déroulés étape par étape.',
         },
         {
-          title: 'Votre serveur',
-          text: 'Installé en un geste. Vos données restent dans votre propre base.',
+          title: 'Rejoindre ou héberger',
+          text: 'Un code d’invitation pour rejoindre, ou votre serveur en un geste, avec vos données dans votre base.',
         },
       ],
     },

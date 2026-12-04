@@ -302,9 +302,9 @@ const apps: readonly App[] = [
     name: 'almaex',
     status: 'available',
     category: 'Study suite',
-    version: '0.5.1',
-    tagline: 'Your notes and planning, on your own server.',
-    text: 'Notes, planning and study systems in one app. It syncs through a server you install yourself on a free Vercel account: no Helix account, no ads, no tracking.',
+    version: '0.7.0',
+    tagline: 'Your notes and planning, on our server or yours.',
+    text: 'Notes, planning and study systems in one app. Join the shared almaex server with an invite code, or install your own on a free Vercel account. No ads, no tracking.',
     platforms: ['Android', 'Windows', 'macOS', 'Linux'],
     downloadsLabel: 'Download, one file per system',
     downloads: [
@@ -340,26 +340,26 @@ const apps: readonly App[] = [
     screens: {
       device: 'desktop',
       alts: [
-        'almaex on the desktop, in French: folders and notes on the left, a note about photosynthesis open on the right, and a Pomodoro timer above it.',
+        'almaex on the desktop, in French: folders and notes on the left, a note about the Krebs cycle open on the right, and a Pomodoro timer above it.',
       ],
       caption: 'almaex in French, in its dark theme. English and a light theme are available.',
     },
     features: [
       {
         title: 'Notes',
-        text: 'Folders, Markdown shortcuts, checklists and drawings, saved as you type.',
+        text: 'Folders, links between notes and a graph, checklists, images and drawings, saved as you type.',
       },
       {
         title: 'Planning',
-        text: 'An hour-by-hour day, tasks and goals, with your other calendars beside them.',
+        text: 'Day, week and month, tasks and goals, with your other calendars beside them.',
       },
       {
         title: 'Study systems',
         text: 'Pomodoro, active recall, Feynman and more, run step by step.',
       },
       {
-        title: 'Your own server',
-        text: 'Installed in one tap. Your data stays in your own database.',
+        title: 'Join or host',
+        text: 'An invite code to join, or your own server in one tap, with your data in your own database.',
       },
     ],
   },
