@@ -3,14 +3,14 @@
  *
  * Structure, type scale, spacing, radii and motion come from Dusk DS
  * (./dusk/tokens.css, copied verbatim). This file re-points Dusk's semantic
- * colour tokens at the Helix brand palette, on a light canvas.
+ * colour tokens at the Helix brand palette, on a dark ink canvas.
  *
  * Contrast of every text/background pair declared here is enforced by
  * tests/unit/theme.test.ts — change a value and the test tells you if it
  * still passes WCAG AA.
  */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* ── Brand palette (source: Helix colour palette) ─────────────────────── */
   --color-helix-red: #b24e30;
@@ -24,55 +24,63 @@
   --color-helix-rust: #863b24;
   --color-helix-blush: #dcafa2;
 
-  /* Ink at reduced opacity — the light-canvas equivalent of Dusk's white-aXX */
-  --color-helix-ink-a04: rgba(50, 41, 33, 0.04);
-  --color-helix-ink-a06: rgba(50, 41, 33, 0.06);
-  --color-helix-ink-a10: rgba(50, 41, 33, 0.1);
-  --color-helix-ink-a12: rgba(50, 41, 33, 0.12);
-  --color-helix-ink-a70: rgba(50, 41, 33, 0.7);
-  --color-helix-ink-a85: rgba(50, 41, 33, 0.85);
-  --color-helix-ink-a90: rgba(50, 41, 33, 0.9);
+  /* Derived for the dark canvas: Red lifted just enough to hold 3:1 on ink and 4.5:1 under white */
+  --color-helix-ember: #c0553a;
+  /* Ink steps: deep sits below the canvas, raised above it */
+  --color-helix-ink-deep: #261f19;
+  --color-helix-ink-raised: #3d332a;
+  --color-helix-ink-raised-hover: #483c32;
+  --color-helix-ink-a80: rgba(50, 41, 33, 0.8);
+
+  /* Pale Amber at reduced opacity — the warm equivalent of Dusk's white-aXX */
+  --color-helix-amber-a06: rgba(250, 246, 237, 0.06);
+  --color-helix-amber-a10: rgba(250, 246, 237, 0.1);
+  --color-helix-amber-a12: rgba(250, 246, 237, 0.12);
   --color-helix-amber-a15: rgba(250, 246, 237, 0.15);
+  --color-helix-amber-a70: rgba(250, 246, 237, 0.7);
   --color-helix-amber-a75: rgba(250, 246, 237, 0.75);
-  --color-helix-amber-a80: rgba(250, 246, 237, 0.8);
+  --color-helix-amber-a85: rgba(250, 246, 237, 0.85);
+  --color-helix-amber-a90: rgba(250, 246, 237, 0.9);
 
   /* ── Semantic tokens (override Dusk) ──────────────────────────────────── */
-  --bg-canvas: var(--color-helix-pale-amber);
-  --bg-header-scrolled: var(--color-helix-amber-a80);
+  /* The canvas is the sunset's sky-0 and nearest hill, so the hero melts into the page. */
+  --bg-canvas: var(--color-helix-ink);
+  --bg-header-scrolled: var(--color-helix-ink-a80);
 
-  --surface-card: var(--color-helix-paper-white);
-  --surface-card-hover: var(--color-helix-pale-orange);
-  --surface-inverse: var(--color-helix-ink);
+  --surface-card: var(--color-helix-ink-raised);
+  --surface-card-hover: var(--color-helix-ink-raised-hover);
+  --surface-inverse: var(--color-helix-ink-deep);
 
-  --fill-control: var(--color-helix-ink-a06);
-  --fill-control-hover: var(--color-helix-ink-a10);
-  --fill-neutral: var(--color-helix-ink-a06);
-  --fill-neutral-hover: var(--color-helix-ink-a12);
+  --fill-control: var(--color-helix-amber-a06);
+  --fill-control-hover: var(--color-helix-amber-a10);
+  --fill-neutral: var(--color-helix-amber-a06);
+  --fill-neutral-hover: var(--color-helix-amber-a12);
+  --fill-neutral-inverse: var(--color-helix-amber-a06);
 
-  --text-default: var(--color-helix-ink);
-  --text-heading: var(--color-helix-ink);
-  --text-strong: var(--color-helix-ink-a90);
-  --text-body: var(--color-helix-ink-a85);
-  --text-secondary: var(--color-helix-dusty-orange);
-  --text-muted: var(--color-helix-dusty-orange);
-  --text-subtle: var(--color-helix-ink-a70);
+  --text-default: var(--color-helix-pale-amber);
+  --text-heading: var(--color-helix-pale-amber);
+  --text-strong: var(--color-helix-amber-a90);
+  --text-body: var(--color-helix-amber-a85);
+  --text-secondary: var(--color-helix-blush);
+  --text-muted: var(--color-helix-amber-a70);
+  --text-subtle: var(--color-helix-amber-a70);
   --text-decorative: var(--color-helix-stone-gray); /* separators only — fails AA as text */
   --text-on-accent: var(--color-helix-paper-white);
   --text-on-inverse: var(--color-helix-pale-amber);
   --text-on-inverse-muted: var(--color-helix-amber-a75);
-  --text-link: var(--color-helix-red);
-  --text-link-hover: var(--color-helix-rust);
+  --text-link: var(--color-helix-blush);
+  --text-link-hover: var(--color-helix-pale-orange);
 
-  --border-hairline: var(--color-helix-ink-a12);
+  --border-hairline: var(--color-helix-amber-a12);
   --border-hairline-inverse: var(--color-helix-amber-a15);
-  --border-ring-card: var(--color-helix-ink-a10);
+  --border-ring-card: var(--color-helix-amber-a10);
 
-  --accent-primary: var(--color-helix-red);
-  --accent-primary-hover: var(--color-helix-rust);
-  --accent-soft-bg: var(--color-helix-pale-orange);
-  --accent-underline: var(--color-helix-blush);
-  --accent-focus-ring: var(--color-helix-ink);
-  --accent-selection-bg: var(--color-helix-pale-orange);
+  --accent-primary: var(--color-helix-ember);
+  --accent-primary-hover: var(--color-helix-red);
+  --accent-soft-bg: var(--color-helix-rust);
+  --accent-underline: var(--color-helix-rust);
+  --accent-focus-ring: var(--color-helix-pale-amber);
+  --accent-selection-bg: var(--color-helix-rust);
 
   --shadow-ring-card: 0 0 0 1px var(--border-ring-card);
   --shadow-focus: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-focus-ring);
@@ -85,14 +93,10 @@
     var(--color-helix-red) 68%,
     var(--color-helix-blush)
   );
-  --gradient-text-accent: linear-gradient(90deg, var(--color-helix-rust), var(--color-helix-red));
-  /* Brand gradient laid on its side as a horizon: fixed height so text above it always sits on ink */
-  --gradient-horizon: linear-gradient(
-    to top,
-    var(--color-helix-blush),
-    var(--color-helix-red) var(--space-6),
-    var(--color-helix-rust) var(--space-16),
-    var(--color-helix-ink) var(--space-32)
+  --gradient-text-accent: linear-gradient(
+    90deg,
+    var(--color-helix-pale-orange),
+    var(--color-helix-blush)
   );
 
   /* ── Illustration (read by src/scripts/pixel-sunset.ts) ───────────────── */
@@ -102,6 +106,7 @@
   --color-sunset-sky-2: #863b24;
   --color-sunset-sky-3: #9c452a;
   --color-sunset-sky-4: #b24e30;
+  --color-sunset-scrim: color-mix(in srgb, var(--color-sunset-sky-0) 55%, transparent);
   --color-sunset-glow: #dcafa2;
   --color-sunset-sun-top: #faf6ed;
   --color-sunset-sun-mid: #faf6ed;

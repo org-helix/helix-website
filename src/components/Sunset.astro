@@ -1,0 +1,83 @@
+---
+/*
+ * The animated pixel sunset as a backdrop. It fills its nearest positioned parent, which
+ * must set `isolation: isolate` so the scene (z-index -1) stays behind that parent's content.
+ * The bottom fades into the page (same colour as the nearest hill), so sections never show a seam.
+ * `scrim` darkens the left side for text laid over the sky.
+ */
+import type { SunsetOptions } from '../scripts/pixel-sunset';
+
+interface Props extends SunsetOptions {
+  scrim?: boolean;
+}
+
+const { scrim = false, ...options } = Astro.props;
+---
+
+<div class:list={['sunset', { 'sunset--scrim': scrim }]} aria-hidden="true">
+  <canvas data-sunset={JSON.stringify(options)}></canvas>
+</div>
+
+<script>
+  import { mountSunset } from '../scripts/pixel-sunset';
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>('canvas[data-sunset]')) {
+    mountSunset(canvas, JSON.parse(canvas.dataset['sunset'] || '{}'));
+  }
+</script>
+
+<style>
+  .sunset {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    /* Shown until the canvas has painted */
+    background: linear-gradient(
+      var(--color-sunset-sky-0) 25%,
+      var(--color-sunset-sky-1) 40%,
+      var(--color-sunset-sky-2) 55%,
+      var(--color-sunset-sky-3) 70%,
+      var(--color-sunset-sky-4)
+    );
+  }
+
+  .sunset--scrim::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to right, var(--color-sunset-scrim), transparent 100%);
+  }
+
+  .sunset::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: 22%;
+    background: linear-gradient(transparent, var(--bg-canvas) 85%);
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    image-rendering: pixelated;
+    opacity: 0;
+    transition: opacity var(--motion-duration-slow) var(--motion-easing-out);
+  }
+
+  canvas:global(.is-ready) {
+    opacity: 1;
+  }
+
+  @media (min-width: 64rem) {
+    .sunset--scrim::before {
+      background: linear-gradient(to right, var(--color-sunset-scrim), transparent 60%);
+    }
+  }
+</style>

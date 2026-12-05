@@ -7,7 +7,7 @@ import { links, pages, type App, type AppStatus, type IconName } from './shared'
 
 const site = {
   name: 'Helix',
-  title: 'Helix — free, native software for every use',
+  title: 'Helix: free, native software for every use',
   description:
     'Free, native, open source software for every use: no tracking, offline when the use allows, no account with us unless you join the almaex server.',
 } as const;
@@ -407,54 +407,18 @@ const apps: readonly App[] = [
       },
     ],
   },
-  {
-    slug: 'merces',
-    name: 'merces',
-    status: 'in-development',
-    category: 'AI trading agents',
-    tagline: 'Four AI agents, one trading plan a day, or none.',
-    text: 'A 3D dashboard where four agents research the markets, read the charts, decide and write a plan. Decision support, not financial advice: it never places an order.',
-    platforms: ['Windows', 'macOS', 'Linux'],
-    statusNote: 'In development: there is no download yet, it is built from source.',
-    follow: { label: 'Follow it on GitHub', href: links.merces },
-    screens: {
-      device: 'desktop',
-      alts: [
-        'merces in French, in demo mode: the four pixel-art agents linked in a 3D network, their reports on the left and the tracked signals on the right.',
-      ],
-      caption: 'merces in demo mode, in French. The figures are simulated.',
-    },
-    features: [
-      {
-        title: 'Four agents in a chain',
-        text: 'Research, chart analysis, decision and execution, with their reasoning shown.',
-      },
-      {
-        title: 'Tracked on paper',
-        text: 'Every plan is followed: triggered, take profit, stop loss or expired.',
-      },
-      {
-        title: 'Demo mode',
-        text: 'Simulated market and agents: no key, no account, no connection.',
-      },
-      {
-        title: 'Live data is opt-in',
-        text: 'Real analyses need a connection and your own API keys.',
-      },
-    ],
-  },
 ];
 
 /** The apps section of the home page: a preview of the gallery. */
 const projects = {
   eyebrow: 'Apps',
-  title: 'Apps out now, more on the way.',
-  copy: 'Every Helix app follows the same rules: free, native, no tracking, offline whenever the use allows.',
+  title: 'See what we build.',
+  copy: 'Our apps are free and open source. Explore the gallery to find one for your desktop or Android device.',
   more: { label: 'See all apps', href: pages.apps },
 } as const;
 
 const appsPage = {
-  title: 'Apps — Helix',
+  title: 'Apps · Helix',
   description:
     'Every Helix app: free and open source software for Windows, macOS, Linux and Android, for every use.',
   eyebrow: 'Apps',
@@ -570,6 +534,10 @@ const ui = {
   newTab: '(opens in a new tab)',
   version: 'Version',
   features: 'Features',
+  screenshots: 'More screenshots',
+  otherApps: 'Other apps',
+  previousApp: 'Previous app',
+  nextApp: 'Next app',
   breadcrumb: 'Breadcrumb',
   /** Title of an app's page; {name} and {category} are filled in. */
   appTitle: '{name}: {category}',

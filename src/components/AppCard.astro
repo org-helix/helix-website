@@ -58,17 +58,16 @@ const meta =
     border-radius: var(--radius-xl);
     background: var(--surface-card);
     box-shadow: var(--shadow-ring-card);
-    transition:
-      background-color var(--motion-duration-fast) var(--motion-easing-standard),
-      translate var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
   .card:hover {
     background: var(--surface-card-hover);
+    box-shadow: var(--shadow-ring-card-hover);
   }
 
   .card:focus-visible {
     border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-focus);
   }
 
   .top {
@@ -81,6 +80,7 @@ const meta =
   .card :global(.icon) {
     width: var(--space-12);
     height: var(--space-12);
+    border-radius: var(--radius-md);
   }
 
   .status {
@@ -103,7 +103,7 @@ const meta =
   }
 
   .status--available .dot {
-    background: var(--accent-primary);
+    background: var(--text-link);
   }
 
   .name {
@@ -140,6 +140,13 @@ const meta =
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition:
+        background-color var(--motion-duration-fast) var(--motion-easing-standard),
+        box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+        translate var(--motion-duration-fast) var(--motion-easing-standard);
+    }
+
     .card:hover {
       translate: 0 var(--motion-distance-hover-lift);
     }

@@ -60,7 +60,7 @@ describe('translations', () => {
     const en = new Map(strings(content.en));
     // Product names, systems, file kinds, numbers and links read the same in both languages.
     const same =
-      /^(Helix|netlix|survix|codix|almaex|hshare|merces|Notes|Planning|x86-64|Open source|Mobile|Version|Organisation|Licences|Extensions|APK|AppImage|Windows|macOS|Linux|Android|0|EN|FR|.*\.(png|apk|exe|dmg|AppImage)|https?:.*|#.*|apps\/|[a-z-]+\/)$/;
+      /^(Helix|netlix|survix|codix|almaex|hshare|Notes|Planning|x86-64|Open source|Mobile|Version|Organisation|Licences|Extensions|APK|AppImage|Windows|macOS|Linux|Android|0|EN|FR|.*\.(png|apk|exe|dmg|AppImage)|https?:.*|#.*|apps\/|[a-z-]+\/)$/;
     const untranslated = strings(content.fr).filter(
       ([path, text]) =>
         !/\.(href|slug|name|icon|status|device|platforms|version|system)(\[\d+\])?$|^site\.name$|^apps\[\d+\]\.downloads\[\d+\]\.(system|href)$/.test(

@@ -1,20 +1,52 @@
 ---
-/* Home-page preview of the app gallery, with a way to the full gallery page. */
-import { getContent } from '../content/site';
+import { Image } from 'astro:assets';
+import { mediaFor } from '../content/media';
+import { getContent, pages } from '../content/site';
 import { localeHref, localeOf } from '../lib/i18n';
-import AppGrid from './AppGrid.astro';
 import Button from './Button.astro';
 import SectionIntro from './SectionIntro.astro';
+import Sunset from './Sunset.astro';
 
 const locale = localeOf(Astro.url.pathname);
-const { projects } = getContent(locale);
+const { apps, projects } = getContent(locale);
+const featured = apps.filter(({ slug }) => ['netlix', 'hertx', 'codix'].includes(slug));
 ---
 
 <section class="ds-section" id="apps">
   <div class="ds-container">
     <SectionIntro eyebrow={projects.eyebrow} title={projects.title} copy={projects.copy} />
-    <AppGrid headingLevel={3} />
-    <div class="more">
+    <div class="showcase">
+      <Sunset seed={7} horizon={0.55} sunX={0.5} sunR={0.15} />
+      <ul class="shots" role="list">
+        {featured.map((app, i) => {
+          const [shot] = mediaFor(app.slug).shots;
+          const [alt] = app.screens.alts;
+          if (!shot || !alt) return null;
+
+          return (
+            <li class="shot ds-reveal" style={`--delay: ${i * 80}ms`}>
+              <a
+                class="frame"
+                href={localeHref(locale, pages.app(app.slug))}
+                aria-labelledby={`showcase-${app.slug}`}
+              >
+                <Image
+                  src={shot}
+                  alt={alt}
+                  widths={[320, 480, 640, 960]}
+                  sizes="(min-width: 72rem) 28rem, (min-width: 48rem) 42vw, 78vw"
+                  loading="lazy"
+                />
+                <span class="caption" id={`showcase-${app.slug}`}>
+                  {app.name}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+    <div class="more ds-reveal">
       <Button href={localeHref(locale, projects.more.href)} variant="secondary" size="l">
         {projects.more.label}
       </Button>
@@ -23,7 +55,119 @@ const { projects } = getContent(locale);
 </section>
 
 <style>
+  .showcase {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .showcase > :global(.sunset) {
+    opacity: 0.6;
+    mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
+  }
+
+  .shots {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    align-items: start;
+    gap: var(--space-4);
+    overflow-x: auto;
+    padding: var(--space-6) var(--space-3);
+    scroll-padding-inline: var(--space-3);
+    scroll-snap-type: x mandatory;
+  }
+
+  .shot {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .frame {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border-radius: var(--radius-xl);
+    background: var(--surface-inverse);
+    box-shadow: var(--shadow-ring-card);
+  }
+
+  .frame:focus-visible {
+    box-shadow: var(--shadow-focus);
+  }
+
+  .frame img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .caption {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--fill-neutral);
+    color: var(--text-on-inverse);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-medium);
+  }
+
   .more {
-    margin-top: var(--space-8);
+    margin-top: var(--space-6);
+  }
+
+  @media (min-width: 48rem) {
+    .shots {
+      grid-auto-flow: row;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 0;
+      overflow: visible;
+      padding: var(--space-8) var(--space-6) var(--space-6);
+      scroll-snap-type: none;
+    }
+
+    .shot {
+      grid-area: 1 / 1;
+      width: 42%;
+      justify-self: start;
+      --tilt: -5deg;
+    }
+
+    .shot:nth-child(2) {
+      z-index: 1;
+      justify-self: center;
+      margin-top: clamp(3rem, 8vw, 7rem);
+      --tilt: -1deg;
+    }
+
+    .shot:nth-child(3) {
+      justify-self: end;
+      margin-top: var(--space-3);
+      --tilt: 5deg;
+    }
+
+    .shot:nth-child(3) .caption {
+      justify-self: end;
+    }
+
+    .shot:hover,
+    .shot:focus-within {
+      z-index: 2;
+    }
+
+    .frame {
+      transform: rotate(var(--tilt));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .frame {
+      transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+    }
+
+    .frame:hover,
+    .frame:focus-visible {
+      transform: translateY(-4px);
+    }
   }
 </style>

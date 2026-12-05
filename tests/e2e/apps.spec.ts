@@ -35,7 +35,7 @@ for (const locale of locales) {
       ).toHaveAttribute('aria-current', 'page');
     });
 
-    for (const app of apps) {
+    for (const [index, app] of apps.entries()) {
       test(`${app.name}: its card opens its page, which leads back to the gallery`, async ({
         page,
       }) => {
@@ -55,6 +55,22 @@ for (const locale of locales) {
             0,
           );
         }
+
+        await expect(page.getByRole('heading', { level: 2, name: ui.features })).toBeVisible();
+        const otherApps = page.getByRole('region', { name: ui.otherApps });
+        const previous = apps[(index + apps.length - 1) % apps.length];
+        const next = apps[(index + 1) % apps.length];
+        if (!previous || !next) throw new Error(`Missing neighbors for ${app.name}`);
+        await expect(
+          otherApps.getByRole('link', { name: `${ui.previousApp} ${previous.name}` }),
+        ).toHaveAttribute('href', new RegExp(`${gallery.slice(1)}${previous.slug}/$`));
+        await expect(
+          otherApps.getByRole('link', { name: `${ui.nextApp} ${next.name}` }),
+        ).toHaveAttribute('href', new RegExp(`${gallery.slice(1)}${next.slug}/$`));
+        await expect(otherApps.getByRole('link', { name: appsPage.back })).toHaveAttribute(
+          'href',
+          galleryPath,
+        );
 
         await page
           .getByRole('navigation', { name: ui.breadcrumb })

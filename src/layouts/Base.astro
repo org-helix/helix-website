@@ -49,7 +49,7 @@ const xDefault = alternates.find((a) => a.lang === defaultLocale)?.href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -82,6 +82,12 @@ const xDefault = alternates.find((a) => a.lang === defaultLocale)?.href;
     <Footer />
   </body>
 </html>
+
+<script>
+  import { initReveal } from '../scripts/reveal';
+
+  initReveal();
+</script>
 
 <style>
   .skip {

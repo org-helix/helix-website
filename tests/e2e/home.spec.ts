@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { content, locales } from '../../src/content/site';
+import { content, locales, pages } from '../../src/content/site';
 import { home, routes } from './routes';
 
 test.beforeEach(async ({ page }) => {
@@ -41,14 +41,24 @@ for (const locale of locales) {
       await expect(page.locator('.ds-btn--primary:not(.skip)')).toHaveCount(1);
     });
 
-    test('previews every app and links to the gallery', async ({ page }) => {
+    test('showcases app screenshots and links to the gallery', async ({ page }) => {
       await page.goto(root);
       const section = page.locator('#apps');
-      for (const app of t.apps) {
-        await expect(section.getByRole('heading', { level: 3, name: app.name })).toBeVisible();
+      const featured = t.apps.filter(({ slug }) => ['netlix', 'hertx', 'codix'].includes(slug));
+      await expect(section.getByRole('heading', { level: 2 })).toHaveText(t.projects.title);
+      await expect(section.getByRole('img')).toHaveCount(3);
+      for (const app of featured) {
+        const link = section.getByRole('link', { name: app.name, exact: true });
+        await expect(link).toHaveAttribute(
+          'href',
+          new URL(pages.app(app.slug), page.url()).pathname,
+        );
+        await expect(link.getByRole('img')).toHaveAttribute('alt', app.screens.alts[0] ?? '');
       }
+      await expect(section.locator('.ds-btn--secondary')).toHaveCount(1);
+      const gallery = new URL(t.projects.more.href, page.url());
       await section.getByRole('link', { name: t.projects.more.label }).click();
-      await expect(page).toHaveURL(new RegExp(`${root.slice(1)}apps/$`));
+      await expect(page).toHaveURL(gallery.href);
     });
 
     test('skip link is the first tab stop and jumps to the content', async ({ page }) => {
@@ -64,7 +74,7 @@ for (const locale of locales) {
 
 test('paints the hero illustration', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('canvas[data-sunset]')).toHaveClass(/is-ready/);
+  await expect(page.locator('.hero canvas[data-sunset]')).toHaveClass(/is-ready/);
 });
 
 test('header gains a background once the page is scrolled', async ({ page }) => {

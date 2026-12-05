@@ -198,16 +198,12 @@ button {
 .ds-link {
   color: var(--text-link);
   text-decoration: underline;
-  text-decoration-color: var(--accent-underline);
   text-underline-offset: 3px;
-  transition:
-    color var(--motion-duration-fast) var(--motion-easing-standard),
-    text-decoration-color var(--motion-duration-fast) var(--motion-easing-standard);
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
 .ds-link:hover {
   color: var(--text-link-hover);
-  text-decoration-color: var(--text-link-hover);
 }
 
 .ds-link--quiet {
@@ -216,7 +212,6 @@ button {
 
 .ds-link--quiet:hover {
   color: var(--text-heading);
-  text-decoration-color: var(--text-heading);
 }
 
 .ds-sr-only {
@@ -285,6 +280,10 @@ button {
   color: var(--text-heading);
 }
 
+.ds-btn--secondary {
+  border: 1px solid var(--border-hairline);
+}
+
 .ds-btn--secondary:hover,
 .ds-btn--neutral:hover {
   background: var(--fill-neutral-hover);
@@ -313,6 +312,18 @@ button {
 .ds-rise {
   animation: ds-rise var(--motion-duration-entrance) var(--motion-easing-entrance) var(--delay, 0s)
     backwards;
+}
+
+.ds-reveal {
+  transition:
+    opacity var(--motion-duration-entrance) var(--motion-easing-entrance) var(--delay, 0s),
+    translate var(--motion-duration-entrance) var(--motion-easing-entrance) var(--delay, 0s);
+}
+
+/* Set by src/scripts/reveal.ts on blocks below the fold, removed when they scroll in */
+.ds-reveal.is-pending {
+  opacity: 0;
+  translate: 0 var(--motion-distance-rise);
 }
 
 @media (prefers-reduced-motion: reduce) {

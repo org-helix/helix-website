@@ -46,10 +46,11 @@ function palette() {
   const tokens = loadTokens();
   const c = (name: string) => toHex(resolveColor(tokens, name));
   return {
-    ink: c('--color-helix-ink'),
+    canvas: c('--bg-canvas'),
     rust: c('--color-helix-rust'),
     red: c('--color-helix-red'),
-    blush: c('--color-helix-blush'),
+    blush: c('--text-link'),
+    accent: c('--accent-primary'),
     text: c('--text-on-inverse'),
     muted: c('--text-on-inverse-muted'),
   };
@@ -92,14 +93,14 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
       height: OG_HEIGHT,
       display: 'flex',
       flexDirection: 'column',
-      backgroundColor: p.ink,
+      backgroundColor: p.canvas,
       fontFamily: 'Geist',
       color: p.text,
     },
     [
       el('div', { flex: 1, display: 'flex', flexDirection: 'column', padding: '64px 80px 48px' }, [
         el('div', { display: 'flex', alignItems: 'center', gap: 18 }, [
-          el('img', { width: 56, height: 40 }, undefined, { src: mark(p.red, p.blush) }),
+          el('img', { width: 56, height: 40 }, undefined, { src: mark(p.accent, p.blush) }),
           el('div', { fontFamily: 'Bricolage', fontSize: 40, fontWeight: 600 }, 'Helix'),
         ]),
         el('div', { flex: 1, display: 'flex', alignItems: 'center', gap: 64 }, [
@@ -137,7 +138,7 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
       ]),
       el('div', {
         height: 16,
-        backgroundImage: `linear-gradient(90deg, ${p.ink}, ${p.rust} 40%, ${p.red} 68%, ${p.blush})`,
+        backgroundImage: `linear-gradient(90deg, ${p.canvas}, ${p.rust} 40%, ${p.red} 68%, ${p.blush})`,
       }),
     ],
   );

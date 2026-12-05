@@ -10,7 +10,7 @@ import { links, pages } from './shared';
 export const fr: Content = {
   site: {
     name: 'Helix',
-    title: 'Helix — logiciels libres, natifs et respectueux',
+    title: 'Helix : logiciels libres, natifs et respectueux',
     description:
       'Logiciels libres et natifs pour tous les usages : sans pistage, hors ligne si l’usage le permet, sans compte chez nous sauf le serveur almaex choisi.',
   },
@@ -410,54 +410,17 @@ export const fr: Content = {
         },
       ],
     },
-    {
-      slug: 'merces',
-      name: 'merces',
-      status: 'in-development',
-      category: 'Agents de trading IA',
-      tagline: 'Quatre agents IA, un plan de trading par jour, ou aucun.',
-      text: 'Un tableau de bord 3D où quatre agents étudient les marchés, lisent les graphiques, décident et rédigent un plan. Une aide à la décision, pas un conseil financier : aucun ordre n’est passé.',
-      platforms: ['Windows', 'macOS', 'Linux'],
-      statusNote:
-        'En développement : pas encore de téléchargement, il se compile depuis les sources.',
-      follow: { label: 'Le suivre sur GitHub', href: links.merces },
-      screens: {
-        device: 'desktop',
-        alts: [
-          'merces en français, en mode démo : les quatre agents en pixel art reliés en réseau 3D, leurs rapports à gauche et les signaux suivis à droite.',
-        ],
-        caption: 'merces en mode démo, en français. Les chiffres sont simulés.',
-      },
-      features: [
-        {
-          title: 'Quatre agents à la chaîne',
-          text: 'Recherche, analyse du cours, décision et exécution, avec leur raisonnement affiché.',
-        },
-        {
-          title: 'Suivi sur papier',
-          text: 'Chaque plan est suivi : déclenché, objectif atteint, stop touché ou expiré.',
-        },
-        {
-          title: 'Mode démo',
-          text: 'Marché et agents simulés : sans clé, sans compte, sans connexion.',
-        },
-        {
-          title: 'Données réelles en option',
-          text: 'Les vraies analyses demandent une connexion et vos propres clés d’API.',
-        },
-      ],
-    },
   ],
 
   projects: {
     eyebrow: 'Applis',
-    title: 'Des applis déjà là, d’autres en route.',
-    copy: 'Chaque appli Helix suit les mêmes règles : gratuite, native, sans pistage, hors ligne quand l’usage le permet.',
+    title: 'Découvrez nos applis.',
+    copy: 'Nos applis sont libres et gratuites. Parcourez la galerie pour trouver celle qu’il vous faut sur ordinateur ou Android.',
     more: { label: 'Voir toutes les applis', href: pages.apps },
   },
 
   appsPage: {
-    title: 'Applis — Helix',
+    title: 'Applis · Helix',
     description:
       'Toutes les applis Helix : des logiciels libres et open source pour Windows, macOS, Linux et Android, pour tous les usages.',
     eyebrow: 'Applis',
@@ -576,6 +539,10 @@ export const fr: Content = {
     newTab: '(s’ouvre dans un nouvel onglet)',
     version: 'Version',
     features: 'Fonctionnalités',
+    screenshots: 'Autres captures d’écran',
+    otherApps: 'Autres applis',
+    previousApp: 'Appli précédente',
+    nextApp: 'Appli suivante',
     breadcrumb: 'Fil d’Ariane',
     appTitle: '{name} : {category}',
     otherLanguage: { short: 'EN', label: 'Read this page in English' },

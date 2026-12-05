@@ -1,5 +1,5 @@
 ---
-/* Dusk link cards: whole block clickable, radius 12, padding 24, at most one accent card per row. */
+/* Raised link cards with a hairline ring, whole block clickable; at most one accent card per row. */
 import { ArrowUpRight } from '@lucide/astro';
 import { getContent } from '../content/site';
 import { localeOf } from '../lib/i18n';
@@ -13,8 +13,8 @@ const { community, ui } = getContent(localeOf(Astro.url.pathname));
   <div class="ds-container">
     <SectionIntro eyebrow={community.eyebrow} title={community.title} copy={community.copy} />
     <ul class="ds-grid ds-grid--3">
-      {community.cards.map((card) => (
-        <li>
+      {community.cards.map((card, i) => (
+        <li class="ds-reveal" style={`--delay: ${(i + 1) * 100}ms`}>
           <a
             class:list={['card', { 'card--accent': card.accent }]}
             href={card.href}
@@ -48,6 +48,7 @@ const { community, ui } = getContent(localeOf(Astro.url.pathname));
     padding: var(--space-6);
     border-radius: var(--radius-lg);
     background: var(--surface-card);
+    box-shadow: var(--shadow-ring-card);
     transition:
       background-color var(--motion-duration-fast) var(--motion-easing-standard),
       translate var(--motion-duration-fast) var(--motion-easing-standard);
@@ -59,6 +60,7 @@ const { community, ui } = getContent(localeOf(Astro.url.pathname));
 
   .card:focus-visible {
     border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-focus);
   }
 
   .title {

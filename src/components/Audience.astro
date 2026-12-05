@@ -13,7 +13,7 @@ const { audience } = getContent(localeOf(Astro.url.pathname));
     <SectionIntro eyebrow={audience.eyebrow} title={audience.title} copy={audience.copy} />
     <ol>
       {audience.items.map((item, i) => (
-        <li class="row">
+        <li class="row ds-reveal" style={`--delay: ${(i + 1) * 100}ms`}>
           <span class="index" aria-hidden="true">
             {index(i)}
           </span>

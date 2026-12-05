@@ -1,11 +1,14 @@
 ---
 /* One app's page, in the page's language (routes: apps/[slug].astro, fr/apps/[slug].astro). */
-import { ArrowLeft } from '@lucide/astro';
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import { mediaFor } from '../../content/media';
 import { getContent, pages } from '../../content/site';
 import Base from '../../layouts/Base.astro';
 import { localeHref, localeOf } from '../../lib/i18n';
 import { ogImage } from '../../lib/meta';
 import AppDetail from '../AppDetail.astro';
+import Button from '../Button.astro';
 
 interface Props {
   slug: string;
@@ -13,37 +16,71 @@ interface Props {
 
 const locale = localeOf(Astro.url.pathname);
 const { apps, appsPage, site, ui } = getContent(locale);
-const app = apps.find((a) => a.slug === Astro.props.slug);
+const index = apps.findIndex((a) => a.slug === Astro.props.slug);
+const app = apps[index];
 if (!app) throw new Error(`No app "${Astro.props.slug}" in the ${locale} content`);
+const allApps = localeHref(locale, pages.apps);
+const neighbors = [
+  { app: apps.at(index - 1), label: ui.previousApp, Arrow: ArrowLeft },
+  { app: apps[(index + 1) % apps.length], label: ui.nextApp, Arrow: ArrowRight },
+];
 ---
 
 <Base
-  title={`${ui.appTitle.replace('{name}', app.name).replace('{category}', app.category.toLowerCase())} — ${site.name}`}
+  title={`${ui.appTitle.replace('{name}', app.name).replace('{category}', app.category.toLowerCase())} · ${site.name}`}
   description={app.text}
   image={ogImage(locale, app.slug)}
   imageAlt={`${app.name}: ${app.tagline}`}
 >
-  <section class="page">
-    <div class="ds-container">
-      <nav class="crumbs" aria-label={ui.breadcrumb}>
-        <a class="ds-link ds-link--quiet" href={localeHref(locale, pages.apps)}>
-          <ArrowLeft size={14} stroke-width={2} aria-hidden="true" />
+  <AppDetail app={app}>
+    <nav class="crumbs" aria-label={ui.breadcrumb} slot="breadcrumb">
+      <a class="ds-link ds-link--quiet" href={allApps}>
+        <ArrowLeft size={14} stroke-width={2} aria-hidden="true" />
+        {appsPage.back}
+      </a>
+    </nav>
+  </AppDetail>
+
+  <section class="other-apps" aria-labelledby="other-apps-title">
+    <div class="ds-container ds-reveal">
+      <div class="other-apps-header">
+        <h2 class="ds-display-m" id="other-apps-title">
+          {ui.otherApps}
+        </h2>
+        <Button href={allApps} variant="secondary">
           {appsPage.back}
-        </a>
-      </nav>
-      <AppDetail app={app} />
+        </Button>
+      </div>
+      <ul class="neighbors">
+        {neighbors.map(
+          ({ app: neighbor, label, Arrow }) =>
+            neighbor && (
+              <li>
+                <a class="neighbor" href={localeHref(locale, pages.app(neighbor.slug))}>
+                  <Image
+                    src={mediaFor(neighbor.slug).icon}
+                    alt=""
+                    width={48}
+                    height={48}
+                    densities={[1, 2]}
+                  />
+                  <span>
+                    <span class="direction">{label}</span>
+                    {neighbor.name}
+                  </span>
+                  <Arrow class="arrow" size={18} stroke-width={2} aria-hidden="true" />
+                </a>
+              </li>
+            ),
+        )}
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
-  .page {
-    padding-top: calc(var(--size-header) + var(--space-10));
-    padding-bottom: var(--section-pb-last);
-  }
-
   .crumbs {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-6);
     font-size: var(--font-size-label);
   }
 
@@ -51,5 +88,66 @@ if (!app) throw new Error(`No app "${Astro.props.slug}" in the ${locale} content
     display: inline-flex;
     align-items: center;
     gap: var(--space-1-5);
+  }
+
+  .other-apps {
+    margin-top: var(--section-py-mobile);
+    padding-block: var(--section-py-mobile);
+  }
+
+  .other-apps-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .neighbors {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .neighbor {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-xl);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-ring-card);
+    color: var(--text-heading);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .neighbor:hover {
+    background: var(--surface-card-hover);
+  }
+
+  .neighbor:focus-visible {
+    box-shadow: var(--shadow-focus);
+  }
+
+  .neighbor :global(img) {
+    border-radius: var(--radius-md);
+  }
+
+  .direction {
+    display: block;
+    color: var(--text-muted);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .neighbor :global(.arrow) {
+    margin-inline-start: auto;
+    color: var(--text-link);
+  }
+
+  @media (min-width: 48rem) {
+    .neighbors {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

@@ -36,8 +36,8 @@ describe('contrast (WCAG 2.2 AA)', () => {
     ['--text-link', '--bg-canvas', 4.5],
     ['--text-link-hover', '--bg-canvas', 4.5],
     // gradient text: both ends of the gradient must hold on the canvas
-    ['--color-helix-rust', '--bg-canvas', 4.5],
-    ['--color-helix-red', '--bg-canvas', 4.5],
+    ['--color-helix-pale-orange', '--bg-canvas', 4.5],
+    ['--color-helix-blush', '--bg-canvas', 4.5],
     // cards
     ['--text-heading', '--surface-card', 4.5],
     ['--text-muted', '--surface-card', 4.5],
@@ -49,10 +49,16 @@ describe('contrast (WCAG 2.2 AA)', () => {
     // inverse panel
     ['--text-on-inverse', '--surface-inverse', 4.5],
     ['--text-on-inverse-muted', '--surface-inverse', 4.5],
+    // hero accent
+    ['--color-sunset-sun-low', '--color-sunset-sky-1', 4.5],
+    ['--color-sunset-sun-low', '--color-sunset-sky-2', 4.5],
     // non-text
     ['--accent-primary', '--bg-canvas', 3],
     ['--accent-focus-ring', '--bg-canvas', 3],
     ['--accent-focus-ring', '--surface-card', 3],
+    // links and accent text inside cards
+    ['--text-link', '--surface-card', 4.5],
+    ['--text-secondary', '--surface-card', 4.5],
   ];
 
   it.each(pairs)('%s on %s is at least %d:1', (fg, bg, min) => {

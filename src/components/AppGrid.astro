@@ -6,15 +6,19 @@ import AppCard from './AppCard.astro';
 
 interface Props {
   headingLevel?: 2 | 3;
+  reveal?: boolean;
 }
 
-const { headingLevel = 2 } = Astro.props;
+const { headingLevel = 2, reveal = false } = Astro.props;
 const { apps } = getContent(localeOf(Astro.url.pathname));
 ---
 
 <ul class="gallery" data-gallery>
-  {apps.map((app) => (
-    <li>
+  {apps.map((app, i) => (
+    <li
+      class:list={{ 'ds-reveal': reveal }}
+      style={reveal ? `--delay: ${(i % 3) * 80}ms` : undefined}
+    >
       <AppCard app={app} headingLevel={headingLevel} />
     </li>
   ))}

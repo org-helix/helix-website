@@ -1,14 +1,10 @@
 ---
-/*
- * An app's page body: summary + screenshot side by side, then its features as a
- * hairline list (same rhythm as the Dusk feature grid, without icons).
- * Dusk: extrapolé — product block with a media card (radius 16 + 1px ring, no shadow).
- */
 import { ArrowUpRight, Download } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import { mediaFor } from '../content/media';
 import { getContent, type App } from '../content/site';
 import { localeOf } from '../lib/i18n';
+import Sunset from './Sunset.astro';
 
 interface Props {
   app: App;
@@ -17,181 +13,257 @@ interface Props {
 const { app } = Astro.props;
 const { statusLabels, ui } = getContent(localeOf(Astro.url.pathname));
 const { icon, shots } = mediaFor(app.slug);
+const seed = [...app.slug].reduce((sum, char) => sum + char.charCodeAt(0), 0);
 const phone = app.screens.device === 'phone';
+const featuredCount = phone ? 2 : 1;
+const featuredShots = shots.slice(0, featuredCount);
+const galleryShots = shots.slice(featuredCount);
 const meta =
   app.status === 'available' ? [`${ui.version} ${app.version}`, ...app.platforms] : app.platforms;
 ---
 
 <article class="project" aria-labelledby="app-name">
-  <div class="summary">
-    <Image class="icon" src={icon} alt="" width={64} height={64} densities={[1, 2]} />
-    <p class="meta">
-      <span class="status">{statusLabels[app.status]}</span>
-      {meta.map((item) => (
-        <>
-          <span class="ds-sep" aria-hidden="true">
-            ·
-          </span>
-          <span>{item}</span>
-        </>
-      ))}
-    </p>
-    <h1 class="name" id="app-name">
-      {app.name}
-    </h1>
-    <p class="category">{app.category}</p>
-    <p class="tagline">{app.tagline}</p>
-    <p class="ds-copy">{app.text}</p>
-
-    {app.status === 'available' ? (
-      <>
-        <div class="downloads">
-          <p class="downloads-label">{app.downloadsLabel}</p>
-          <ul class="download-list">
-            {app.downloads.map((d) => (
-              <li>
-                <a class="download" href={d.href}>
-                  <Download size={16} stroke-width={2} aria-hidden="true" />
-                  <span class="system">{d.system}</span>
-                  <span class="kind">{d.kind}</span>
-                  <span class="ds-sr-only">, {d.detail}</span>
-                </a>
-              </li>
+  <header class="hero">
+    <Sunset horizon={0.78} sunX={0.78} sunR={0.21} {seed} scrim />
+    <div class="ds-container">
+      <div class="summary ds-rise">
+        <slot name="breadcrumb" />
+        <div class="identity">
+          <Image class="icon" src={icon} alt="" width={64} height={64} densities={[1, 2]} />
+          <p class="meta">
+            <span class="status">{statusLabels[app.status]}</span>
+            {meta.map((item) => (
+              <>
+                <span class="ds-sep" aria-hidden="true">
+                  ·
+                </span>
+                <span>{item}</span>
+              </>
             ))}
-          </ul>
-          <p class="note">
-            {app.installNote}{' '}
+          </p>
+        </div>
+        <h1 class="ds-display-l" id="app-name">
+          {app.name}
+        </h1>
+        <p class="category">{app.category}</p>
+        <p class="ds-lead">{app.tagline}</p>
+
+        {app.status === 'available' ? (
+          <>
+            <div class="downloads">
+              <p class="downloads-label">{app.downloadsLabel}</p>
+              <ul class="download-list">
+                {app.downloads.map((d) => (
+                  <li>
+                    <a class="download" href={d.href}>
+                      <Download size={16} stroke-width={2} aria-hidden="true" />
+                      <span class="system">{d.system}</span>
+                      <span class="kind">{d.kind}</span>
+                      <span class="ds-sr-only">, {d.detail}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p class="note">
+                {app.installNote}{' '}
+                <a
+                  class="ds-link"
+                  href={app.installHelp.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {app.installHelp.label}
+                  <span class="ds-sr-only"> {ui.newTab}</span>
+                </a>
+              </p>
+            </div>
             <a
-              class="ds-link"
-              href={app.installHelp.href}
+              class="ds-link source"
+              href={app.source.href}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {app.installHelp.label}
-              <span class="ds-sr-only"> {ui.newTab}</span>
+              {app.source.label}
+              <ArrowUpRight size={14} stroke-width={2} aria-hidden="true" />
+              <span class="ds-sr-only">{ui.newTab}</span>
             </a>
-          </p>
-        </div>
-        <a class="ds-link source" href={app.source.href} target="_blank" rel="noopener noreferrer">
-          {app.source.label}
-          <ArrowUpRight size={14} stroke-width={2} aria-hidden="true" />
-          <span class="ds-sr-only">{ui.newTab}</span>
-        </a>
-      </>
-    ) : (
-      <div class="upcoming" data-upcoming>
-        <p>{app.statusNote}</p>
-        <a class="ds-link source" href={app.follow.href} target="_blank" rel="noopener noreferrer">
-          {app.follow.label}
-          <ArrowUpRight size={14} stroke-width={2} aria-hidden="true" />
-          <span class="ds-sr-only">{ui.newTab}</span>
-        </a>
+          </>
+        ) : (
+          <div class="upcoming" data-upcoming>
+            <p>{app.statusNote}</p>
+            <a
+              class="ds-link source"
+              href={app.follow.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {app.follow.label}
+              <ArrowUpRight size={14} stroke-width={2} aria-hidden="true" />
+              <span class="ds-sr-only">{ui.newTab}</span>
+            </a>
+          </div>
+        )}
       </div>
+    </div>
+  </header>
+
+  <div class="ds-container">
+    <figure class:list={['shot', 'ds-rise', { 'phone-shot': phone }]} style="--delay: 160ms">
+      <div class:list={['frame', { phones: phone, pair: featuredShots.length === 2 }]}>
+        {featuredShots.map((shot, i) => (
+          <Image
+            src={shot}
+            alt={app.screens.alts[i] ?? ''}
+            widths={phone ? [320, shot.width] : [640, 960, 1280, shot.width]}
+            sizes={
+              phone
+                ? '(min-width: 36rem) 15rem, calc(50vw - 2.5rem)'
+                : '(min-width: 66rem) 60rem, calc(100vw - 3rem)'
+            }
+            format="webp"
+            loading="eager"
+          />
+        ))}
+      </div>
+      <figcaption>{app.screens.caption}</figcaption>
+    </figure>
+
+    <p class="description ds-lead ds-reveal">{app.text}</p>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 class="ds-display-m ds-reveal" id="features-title">
+        {ui.features}
+      </h2>
+      <ul class="feature-grid">
+        {app.features.map((feature, i) => (
+          <li class="ds-reveal" style={`--delay: ${i * 80}ms`}>
+            <span class="feature-number" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {galleryShots.length > 0 && (
+      <section class="gallery" aria-labelledby="screenshots-title">
+        <h2 class="ds-display-m ds-reveal" id="screenshots-title">
+          {ui.screenshots}
+        </h2>
+        <ul class="gallery-grid">
+          {galleryShots.map((shot, i) => (
+            <li class:list={['frame', 'ds-reveal', { phones: phone }]}>
+              <Image
+                src={shot}
+                alt={app.screens.alts[featuredCount + i] ?? ''}
+                widths={phone ? [320, shot.width] : [640, 960, shot.width]}
+                sizes="(min-width: 48rem) 30rem, calc(100vw - 3rem)"
+                format="webp"
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
     )}
   </div>
-
-  <figure class="shot">
-    <div class:list={['frame', { phones: phone }]}>
-      {shots.map((shot, i) => (
-        <Image
-          class:list={{ phone }}
-          src={shot}
-          alt={app.screens.alts[i] ?? ''}
-          widths={phone ? [320, shot.width] : [640, 960, 1280, shot.width]}
-          sizes={
-            phone
-              ? '(min-width: 64rem) 18rem, calc(50vw - 2rem)'
-              : '(min-width: 64rem) 42rem, calc(100vw - 2.5rem)'
-          }
-          format="webp"
-        />
-      ))}
-    </div>
-    <figcaption>{app.screens.caption}</figcaption>
-  </figure>
-
-  <section class="features" aria-labelledby="features-title">
-    <h2 class="ds-sr-only" id="features-title">
-      {ui.features}
-    </h2>
-    <ul>
-      {app.features.map((feature) => (
-        <li>
-          <h3>{feature.title}</h3>
-          <p>{feature.text}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
 </article>
 
 <style>
   .project {
+    --shot-overlap: var(--space-10);
+  }
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-10);
+    align-items: center;
+    padding-block: calc(var(--size-header) + var(--space-6))
+      calc(var(--shot-overlap) + var(--space-32));
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      color-mix(in srgb, var(--bg-canvas) 85%, transparent)
+        calc(100% - var(--shot-overlap) - var(--space-32)),
+      transparent 92%
+    );
+  }
+
+  .summary {
+    max-width: var(--container-lead);
+    container-type: inline-size;
+  }
+
+  .identity,
+  .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
   }
 
   .summary :global(.icon) {
     width: var(--space-16);
     height: var(--space-16);
+    border-radius: var(--radius-lg);
   }
 
   .meta {
-    display: flex;
-    flex-wrap: wrap;
     gap: var(--space-2);
-    margin-top: var(--space-6);
     font-size: var(--font-size-label);
-    color: var(--text-subtle);
+    color: var(--text-on-inverse);
   }
 
   .status {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--surface-inverse);
     font-weight: var(--font-weight-medium);
-    color: var(--text-strong);
   }
 
-  .name {
+  h1 {
     margin-top: var(--space-4);
-    font-family: var(--font-family-display);
-    font-size: var(--font-size-display-m);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.1;
-    color: var(--text-heading);
+    overflow-wrap: anywhere;
   }
 
   .category {
     margin-top: var(--space-2);
     font-size: var(--font-size-body-s);
     font-weight: var(--font-weight-medium);
-    color: var(--text-link);
+    color: var(--text-link-hover);
   }
 
-  .tagline {
-    margin-top: var(--space-4);
-    font-size: var(--font-size-body-l);
-    line-height: var(--font-line-height-relaxed);
-    color: var(--text-body);
-    text-wrap: balance;
+  .summary .ds-lead {
+    margin-top: var(--space-3);
+    color: var(--text-on-inverse);
   }
 
-  .ds-copy {
-    margin-top: var(--space-4);
+  .downloads,
+  .upcoming {
+    margin-top: var(--space-6);
   }
 
-  .downloads {
-    margin-top: var(--space-8);
+  .downloads-label,
+  .note {
+    font-size: var(--font-size-label);
+    color: var(--text-on-inverse);
   }
 
   .downloads-label {
-    font-size: var(--font-size-label);
     font-weight: var(--font-weight-medium);
-    color: var(--text-muted);
   }
 
   .download-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-2);
     margin-top: var(--space-3);
   }
@@ -203,17 +275,17 @@ const meta =
     height: 100%;
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-md);
-    background: var(--fill-neutral);
+    background: var(--surface-inverse);
+    box-shadow: var(--shadow-ring-card);
     color: var(--text-heading);
-    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
   .download:hover {
-    background: var(--fill-neutral-hover);
+    background: var(--surface-card-hover);
   }
 
   .download:focus-visible {
-    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-focus);
   }
 
   .system {
@@ -228,16 +300,12 @@ const meta =
 
   .note {
     margin-top: var(--space-3);
-    font-size: var(--font-size-label);
     line-height: var(--font-line-height-relaxed);
-    color: var(--text-muted);
   }
 
   .upcoming {
-    margin-top: var(--space-8);
     padding: var(--space-5) var(--space-6);
     border-radius: var(--radius-lg);
-    /* white, not a tinted fill: the Red link keeps AA contrast on it */
     background: var(--surface-card);
     box-shadow: var(--shadow-ring-card);
     font-size: var(--font-size-body-s);
@@ -245,21 +313,28 @@ const meta =
     color: var(--text-body);
   }
 
-  .upcoming .source {
-    margin-top: var(--space-3);
-  }
-
   .source {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1-5);
-    margin-top: var(--space-6);
+    margin-top: var(--space-3);
     font-size: var(--font-size-body-s);
     font-weight: var(--font-weight-medium);
   }
 
+  .shot {
+    position: relative;
+    max-width: 60rem;
+    margin: calc(-1 * var(--shot-overlap)) auto 0;
+  }
+
+  .phone-shot {
+    max-width: 33rem;
+  }
+
   .frame {
     overflow: hidden;
+    padding: var(--space-2);
     border-radius: var(--radius-xl);
     background: var(--surface-inverse);
     box-shadow: var(--shadow-ring-card);
@@ -268,36 +343,64 @@ const meta =
   .frame :global(img) {
     width: 100%;
     height: auto;
+    border-radius: var(--radius-lg);
   }
 
-  /* Phone apps: the screens side by side on the same inverse media card. */
   .phones {
     display: grid;
+    justify-items: center;
+    align-items: start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .phones.pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-    padding: var(--space-6);
   }
 
   .phones :global(img) {
-    border-radius: var(--radius-lg);
+    max-width: 15rem;
   }
 
   figcaption {
     margin-top: var(--space-3);
+    text-align: center;
     font-size: var(--font-size-label);
     line-height: var(--font-line-height-relaxed);
     color: var(--text-muted);
   }
 
-  .features ul {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0 var(--space-8);
+  .description {
+    max-width: var(--container-prose);
+    margin: var(--space-12) auto 0;
+    text-align: center;
   }
 
-  .features li {
-    padding-block: var(--space-5);
-    border-top: 1px solid var(--border-hairline);
+  .features,
+  .gallery {
+    margin-top: var(--section-py-mobile);
+  }
+
+  .feature-grid,
+  .gallery-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .feature-grid li {
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-ring-card);
+  }
+
+  .feature-number {
+    display: block;
+    margin-bottom: var(--space-3);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    color: var(--text-link);
   }
 
   h3 {
@@ -306,31 +409,39 @@ const meta =
     color: var(--text-heading);
   }
 
-  .features p {
-    margin-top: var(--space-1-5);
+  .feature-grid p {
+    margin-top: var(--space-2);
     font-size: var(--font-size-body-s);
     line-height: var(--font-line-height-relaxed);
     color: var(--text-muted);
   }
 
   @media (min-width: 48rem) {
-    .features ul {
+    .feature-grid,
+    .gallery-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 64rem) {
     .project {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      gap: var(--space-12) var(--space-16);
-      align-items: center;
+      --shot-overlap: var(--space-16);
     }
 
-    .features {
-      grid-column: 1 / -1;
+    .hero {
+      min-height: 70svh;
+      padding-bottom: calc(var(--shot-overlap) + var(--space-8));
     }
 
-    .features ul {
+    .hero::after {
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--bg-canvas) 85%, transparent) 58%,
+        transparent 75%
+      );
+    }
+
+    .feature-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
