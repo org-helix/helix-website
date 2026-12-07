@@ -28,6 +28,9 @@ export const links = {
   almaex: 'https://github.com/org-helix/almaex',
   almaexFiles: 'https://github.com/org-helix/almaex/releases/latest/download',
   almaexInstallHelp: 'https://github.com/org-helix/almaex#install',
+  isolix: 'https://github.com/org-helix/isolix',
+  isolixFiles: 'https://github.com/org-helix/isolix/releases/latest/download',
+  isolixInstallHelp: 'https://github.com/org-helix/isolix#download',
   hshare: 'https://github.com/org-helix/hshare',
   // Package names carry the version, so this points at the release page itself.
   hshareFiles: 'https://github.com/org-helix/hshare/releases/latest',

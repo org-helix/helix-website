@@ -407,6 +407,67 @@ const apps: readonly App[] = [
       },
     ],
   },
+  {
+    slug: 'isolix',
+    name: 'isolix',
+    status: 'available',
+    category: 'Diagram editor',
+    // Update with each release (see github.com/org-helix/isolix/releases).
+    version: '0.1.0',
+    tagline: 'Draw your architecture in isometric view.',
+    text: 'An editor for isometric architecture diagrams. Put 3D blocks on a grid, link them, group them in zones, write on the floor, and export the result as an image.',
+    platforms: ['Windows', 'macOS', 'Linux'],
+    downloadsLabel: 'Download, one file per system',
+    downloads: [
+      {
+        system: 'Windows',
+        kind: 'Installer',
+        detail: 'Windows 10 and 11',
+        href: `${links.isolixFiles}/isolix-windows-setup.exe`,
+      },
+      {
+        system: 'macOS',
+        kind: 'Disk image',
+        detail: 'macOS 11 or later, Apple Silicon and Intel',
+        href: `${links.isolixFiles}/isolix-macos.dmg`,
+      },
+      {
+        system: 'Linux',
+        kind: 'AppImage',
+        detail: 'Most x86-64 distributions',
+        href: `${links.isolixFiles}/isolix-linux.AppImage`,
+      },
+    ],
+    installNote: 'Not code-signed yet, so Windows and macOS ask for confirmation the first time.',
+    installHelp: { label: 'How to install', href: links.isolixInstallHelp },
+    source: { label: 'Read the source', href: links.isolix },
+    screens: {
+      device: 'desktop',
+      alts: [
+        'isolix with its example diagram: blocks such as a sensor, a database, a function and a user on an isometric grid, linked by arrows, with the block library on the left.',
+      ],
+      caption:
+        'isolix in its dark theme, with French menus. English and a light theme are under View.',
+    },
+    features: [
+      {
+        title: 'Sixteen blocks',
+        text: 'Server, database, storage, function, gateway, queue and more, as generic shapes with no vendor logos.',
+      },
+      {
+        title: 'Links, zones and titles',
+        text: 'Links follow the grid, solid or dashed. Zones group blocks, and text lies on the floor.',
+      },
+      {
+        title: 'Two views',
+        text: 'Switch between the isometric view and a view from above.',
+      },
+      {
+        title: 'Export or copy',
+        text: 'Save a PNG or an SVG, or copy the picture straight into a document.',
+      },
+    ],
+  },
 ];
 
 /** The apps section of the home page: a preview of the gallery. */

@@ -1,6 +1,6 @@
 # helix-website
 
-Website for [Helix](https://github.com/org-helix): free, native software that respects you, for every use, with no account with us, no tracking, and offline whenever the use allows. One exception: almaex’s shared server, for those who choose to join it, needs an account. It presents [netlix](https://github.com/org-helix/netlix), [survix](https://github.com/org-helix/survix), [hertx](https://github.com/org-helix/hertx), [codix](https://github.com/org-helix/codix), [almaex](https://github.com/org-helix/almaex) and [hshare](https://github.com/org-helix/hshare) in a gallery, with a page for each and a download for those released.
+Website for [Helix](https://github.com/org-helix): free, native software that respects you, for every use, with no account with us, no tracking, and offline whenever the use allows. One exception: almaex’s shared server, for those who choose to join it, needs an account. It presents [netlix](https://github.com/org-helix/netlix), [survix](https://github.com/org-helix/survix), [hertx](https://github.com/org-helix/hertx), [codix](https://github.com/org-helix/codix), [almaex](https://github.com/org-helix/almaex), [hshare](https://github.com/org-helix/hshare) and [isolix](https://github.com/org-helix/isolix) in a gallery, with a page for each and a download for those released.
 
 A static site built with [Astro](https://astro.build) and TypeScript. It ships HTML, CSS and two small scripts, with self-hosted fonts: no cookies, no analytics, no third-party requests.
 

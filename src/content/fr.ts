@@ -410,6 +410,68 @@ export const fr: Content = {
         },
       ],
     },
+    {
+      slug: 'isolix',
+      name: 'isolix',
+      status: 'available',
+      category: 'Éditeur de schémas',
+      // Update with each release (see github.com/org-helix/isolix/releases).
+      version: '0.1.0',
+      tagline: 'Dessiner votre architecture en vue isométrique.',
+      text: 'Un éditeur de schémas d’architecture isométriques. Posez des blocs 3D sur une grille, reliez-les, regroupez-les en zones, écrivez au sol et exportez le résultat en image.',
+      platforms: ['Windows', 'macOS', 'Linux'],
+      downloadsLabel: 'Télécharger, un fichier par système',
+      downloads: [
+        {
+          system: 'Windows',
+          kind: 'Installateur',
+          detail: 'Windows 10 et 11',
+          href: `${links.isolixFiles}/isolix-windows-setup.exe`,
+        },
+        {
+          system: 'macOS',
+          kind: 'Image disque',
+          detail: 'macOS 11 ou plus récent, Apple Silicon et Intel',
+          href: `${links.isolixFiles}/isolix-macos.dmg`,
+        },
+        {
+          system: 'Linux',
+          kind: 'AppImage',
+          detail: 'La plupart des distributions x86-64',
+          href: `${links.isolixFiles}/isolix-linux.AppImage`,
+        },
+      ],
+      installNote:
+        'Pas encore signé, donc Windows et macOS demandent une confirmation la première fois.',
+      installHelp: { label: 'Comment l’installer', href: links.isolixInstallHelp },
+      source: { label: 'Lire le code source', href: links.isolix },
+      screens: {
+        device: 'desktop',
+        alts: [
+          'isolix avec son schéma d’exemple : des blocs comme un capteur, une base de données, une fonction et un utilisateur sur une grille isométrique, reliés par des flèches, avec la bibliothèque de blocs à gauche.',
+        ],
+        caption:
+          'isolix en thème sombre, avec ses menus en français. L’anglais et le thème clair sont dans Affichage.',
+      },
+      features: [
+        {
+          title: 'Seize blocs',
+          text: 'Serveur, base de données, stockage, fonction, passerelle, file de messages et d’autres, en formes génériques sans logo de marque.',
+        },
+        {
+          title: 'Liens, zones et titres',
+          text: 'Les liens suivent la grille, pleins ou pointillés. Les zones regroupent les blocs, et le texte se couche au sol.',
+        },
+        {
+          title: 'Deux vues',
+          text: 'Passez de la vue isométrique à la vue de dessus.',
+        },
+        {
+          title: 'Exporter ou copier',
+          text: 'Enregistrez un PNG ou un SVG, ou copiez l’image directement dans un document.',
+        },
+      ],
+    },
   ],
 
   projects: {

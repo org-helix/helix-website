@@ -7,6 +7,8 @@ import type { ImageMetadata } from 'astro';
 import almaexIcon from '../assets/apps/almaex.png';
 import hshareIcon from '../assets/apps/hshare.png';
 import almaexShot from '../assets/almaex.png';
+import isolixIcon from '../assets/apps/isolix.png';
+import isolixShot from '../assets/isolix.png';
 import hshareShot from '../assets/hshare.png';
 import codixIcon from '../assets/apps/codix.png';
 import hertxIcon from '../assets/apps/hertx.png';
@@ -25,6 +27,7 @@ export const appMedia: Record<string, { icon: ImageMetadata; shots: readonly Ima
   codix: { icon: codixIcon, shots: [codixShot] },
   almaex: { icon: almaexIcon, shots: [almaexShot] },
   hshare: { icon: hshareIcon, shots: [hshareShot] },
+  isolix: { icon: isolixIcon, shots: [isolixShot] },
 };
 
 export function mediaFor(slug: string) {
